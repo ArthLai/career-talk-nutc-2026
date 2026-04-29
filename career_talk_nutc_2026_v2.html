@@ -1,0 +1,3785 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>從校園到職場 v2 — AI 時代的新鮮人真相</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --bg2: #f5ede0;
+      --ink: #1a1410;
+      --ink2: #2d2520;
+      --accent: #c0392b;
+      --accent2: #e67e22;
+      --gold: #d4a017;
+      --teal: #1a7a6e;
+      --blue: #1e4d8c;
+      --muted: #7a6e65;
+      --border: #d4c9bc;
+      --card-bg: #ffffff;
+      --font-display: 'Playfair Display', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6
+    }
+
+    p {
+      font-size: 1.05em;
+      line-height: 1.7
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: .8
+    }
+
+    #prog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      z-index: 200;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .5s cubic-bezier(.4, 0, .2, 1);
+      box-shadow: 0 0 12px rgba(192, 57, 43, .5);
+      width: 0
+    }
+
+    #ctr {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      z-index: 500;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--muted);
+      letter-spacing: 1px
+    }
+
+    #ctr strong {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .nb {
+      position: fixed;
+      bottom: 22px;
+      z-index: 500;
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--muted);
+      transition: all .2s
+    }
+
+    .nb:hover {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    #bp {
+      left: 36px
+    }
+
+    #bn {
+      left: 84px
+    }
+
+    #chapters {
+      position: fixed;
+      top: 50%;
+      right: 18px;
+      transform: translateY(-50%);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .cdot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all .25s;
+      position: relative
+    }
+
+    .cdot.active {
+      background: var(--accent);
+      transform: scale(1.4)
+    }
+
+    .cdot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .2s;
+      pointer-events: none
+    }
+
+    .cdot:hover::after {
+      opacity: 1
+    }
+
+    /* === Slido 全域提問入口 === */
+    #slido {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 450;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, .96);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px 8px 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+      backdrop-filter: blur(8px);
+      transition: opacity .35s, transform .35s
+    }
+
+    #slido img {
+      width: 70px;
+      height: 70px;
+      display: block;
+      border-radius: 4px
+    }
+
+    #slido .slido-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3
+    }
+
+    #slido .slido-cta {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: .5px
+    }
+
+    #slido .slido-cta .slido-arrow {
+      color: var(--accent);
+      margin-left: 2px
+    }
+
+    #slido .slido-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      margin-top: 2px
+    }
+
+    #slido .slido-hint {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-top: 4px
+    }
+
+    #slido.hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px)
+    }
+
+    @media (max-width:960px) {
+      #slido {
+        top: 10px;
+        right: 10px;
+        padding: 6px 10px 6px 6px
+      }
+
+      #slido img {
+        width: 52px;
+        height: 52px
+      }
+
+      #slido .slido-cta {
+        font-size: 11px
+      }
+
+      #slido .slido-sub,
+      #slido .slido-hint {
+        font-size: 8.5px
+      }
+    }
+
+    #deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 54px 88px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s ease;
+      overflow: hidden;
+      z-index: 1
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 2
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 14px
+    }
+
+    .mega {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.8vw, 78px);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--ink)
+    }
+
+    .h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink)
+    }
+
+    .h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink2)
+    }
+
+    .lead {
+      font-size: clamp(19px, 1.6vw, 23px);
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 14px;
+      max-width: 1000px
+    }
+
+    .body {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink2)
+    }
+
+    .rule {
+      height: 2px;
+      width: 80px;
+      background: var(--accent);
+      margin: 16px 0;
+      border-radius: 2px
+    }
+
+    .rule-anim {
+      transform-origin: left
+    }
+
+    .slide.active .rule-anim {
+      animation: lineGrow .7s .2s ease both
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes lineGrow {
+      from {
+        transform: scaleX(0)
+      }
+
+      to {
+        transform: scaleX(1)
+      }
+    }
+
+    .slide.active .a0 {
+      animation: fadeUp .55s ease both
+    }
+
+    .slide.active .a1 {
+      animation: fadeUp .55s .08s ease both
+    }
+
+    .slide.active .a2 {
+      animation: fadeUp .55s .16s ease both
+    }
+
+    .slide.active .a3 {
+      animation: fadeUp .55s .16s ease both
+    }
+
+    .slide.active .a4 {
+      animation: fadeUp .55s .24s ease both
+    }
+
+    .slide.active .a5 {
+      animation: fadeUp .55s .32s ease both
+    }
+
+    /* Section divider */
+    .section-divider {
+      background: var(--ink) !important;
+      color: var(--bg)
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .5
+    }
+
+    .section-divider .mega {
+      color: var(--bg)
+    }
+
+    .section-divider .kicker {
+      color: var(--accent2)
+    }
+
+    .section-divider .lead {
+      color: rgba(250, 246, 240, .7)
+    }
+
+    /* Cover */
+    .cover {
+      background: var(--bg);
+      text-align: left
+    }
+
+    .cover-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      margin-top: 30px
+    }
+
+    .cover-meta span {
+      color: var(--accent);
+      margin-right: 16px
+    }
+
+    .ticker-wrap {
+      position: absolute;
+      bottom: 48px;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)
+    }
+
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 32s linear infinite
+    }
+
+    .ticker-item {
+      padding: 0 36px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* About Me 版型 */
+    .aboutme {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .aboutme-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 8px 0 4px
+    }
+
+    .aboutme-en {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .aboutme-en::before {
+      content: '"';
+      color: var(--blue);
+      font-size: 28px;
+      margin-right: 6px;
+      font-weight: 900;
+      vertical-align: -4px
+    }
+
+    .aboutme-list {
+      margin-top: 32px
+    }
+
+    .aboutme-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .aboutme-row:last-child {
+      border-bottom: 0
+    }
+
+    .aboutme-role {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5
+    }
+
+    .aboutme-tags {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.85
+    }
+
+    .aboutme-photo {
+      width: 50%;
+      max-width: 280px;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--bg2), #ebe0cc);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .aboutme-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 諮詢強項三欄 */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    .consult-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 20px;
+      border-top: 4px solid var(--accent)
+    }
+
+    .consult-card:nth-child(2) {
+      border-top-color: var(--teal)
+    }
+
+    .consult-card:nth-child(3) {
+      border-top-color: var(--blue)
+    }
+
+    .consult-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 14px;
+      color: var(--ink)
+    }
+
+    .consult-head .ico {
+      font-size: 22px
+    }
+
+    .consult-card ul {
+      list-style: none;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: var(--ink2)
+    }
+
+    .consult-card li {
+      padding-left: 14px;
+      position: relative
+    }
+
+    .consult-card li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--muted)
+    }
+
+    /* 三承諾卡 */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 32px
+    }
+
+    .promise-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 30px 26px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .promise-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .promise-card:nth-child(2)::before {
+      background: var(--gold);
+    }
+
+    .promise-card:nth-child(3)::before {
+      background: var(--teal);
+    }
+
+    .promise-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .promise-num {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1
+    }
+
+    .promise-card:nth-child(2) .promise-num {
+      color: var(--gold);
+    }
+
+    .promise-card:nth-child(3) .promise-num {
+      color: var(--teal);
+    }
+
+    .promise-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .promise-title {
+      font-weight: 700;
+      font-size: 22px;
+      margin-top: 6px;
+      color: var(--ink);
+      line-height: 1.35
+    }
+
+    .promise-desc {
+      font-size: 16px;
+      color: var(--ink2);
+      line-height: 1.75;
+      margin-top: 14px
+    }
+
+    .promise-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* 議題地圖 · issue map */
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px
+    }
+
+    .issue-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 18px;
+      transition: all .2s;
+      cursor: default
+    }
+
+    .issue-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(192, 57, 43, .08)
+    }
+
+    .issue-card.highlight {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--accent)
+    }
+
+    .issue-card.highlight .issue-title,
+    .issue-card.highlight .issue-desc {
+      color: var(--bg)
+    }
+
+    .issue-card.highlight .issue-emoji {
+      color: var(--accent2)
+    }
+
+    .issue-emoji {
+      font-size: 30px;
+      margin-bottom: 6px
+    }
+
+    .issue-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 4px
+    }
+
+    .issue-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    /* 梗圖頁 */
+    .meme-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .meme-img {
+      max-height: 72vh;
+      width: auto;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .12)
+    }
+
+    .meme-side h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--ink)
+    }
+
+    .meme-side p {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink2)
+    }
+
+    /* SVG chart 共用 */
+    .ds-wrap {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-top: 20px
+    }
+
+    .ds-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 360px
+    }
+
+    .ds-grid line {
+      stroke: #eae0d3;
+      stroke-width: 1
+    }
+
+    .ds-axis {
+      stroke: #c3b6a4;
+      stroke-width: 1.5;
+      fill: none
+    }
+
+    .ds-axis-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: var(--muted)
+    }
+
+    .ds-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      font-weight: 700;
+      fill: var(--ink)
+    }
+
+    .ds-launch {
+      stroke: var(--muted);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4
+    }
+
+    .ds-launch-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: var(--muted)
+    }
+
+    .ds-line {
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linejoin: round;
+      stroke-linecap: round
+    }
+
+    .ds-junior {
+      stroke: var(--accent)
+    }
+
+    .ds-senior {
+      stroke: var(--blue)
+    }
+
+    .ds-line-bg {
+      stroke-dasharray: 5 5;
+      stroke-width: 1.5;
+      opacity: .5
+    }
+
+    .ds-pt {
+      stroke-width: 2;
+      fill: #fff;
+      cursor: pointer;
+      transition: r .2s ease
+    }
+
+    .ds-pt.j {
+      stroke: var(--accent)
+    }
+
+    .ds-pt.s {
+      stroke: var(--blue)
+    }
+
+    .ds-pt:hover {
+      r: 8
+    }
+
+    .ds-tooltip {
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 12px
+    }
+
+    .ds-tooltip-bg {
+      fill: var(--ink)
+    }
+
+    .ds-tooltip-txt {
+      fill: #fff;
+      font-weight: 600
+    }
+
+    .ds-legend-rect {
+      width: 20px;
+      height: 3px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px
+    }
+
+    /* Chart 線條動畫 */
+    .ds-line {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400
+    }
+
+    .slide.active .ds-line {
+      animation: drawLine 2.2s ease-out forwards
+    }
+
+    .slide.active .ds-line.delay {
+      animation-delay: .3s
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    /* 大數字強調 */
+    .big-stat {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(92px, 13vw, 180px);
+      line-height: 1;
+      color: var(--accent);
+      letter-spacing: -.02em
+    }
+
+    .big-stat-red {
+      color: var(--accent)
+    }
+
+    .big-stat-blue {
+      color: var(--blue)
+    }
+
+    /* 趨勢小圖（4 panel） */
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 22px
+    }
+
+    .trend-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .trend-card-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 6px
+    }
+
+    .trend-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 60px;
+      gap: 8px;
+      align-items: center;
+      padding: 3px 0;
+      font-size: 12.5px
+    }
+
+    .trend-age {
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px
+    }
+
+    .trend-bar-track {
+      height: 14px;
+      background: var(--bg2);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .trend-bar {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1.2s ease;
+      width: 0
+    }
+
+    .slide.active .trend-bar {
+      width: var(--w)
+    }
+
+    .trend-bar.up {
+      background: linear-gradient(90deg, var(--teal), #2ea28d)
+    }
+
+    .trend-bar.down {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin-left: auto
+    }
+
+    .trend-bar.flat {
+      background: var(--muted)
+    }
+
+    .trend-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      text-align: right
+    }
+
+    .trend-val.up {
+      color: var(--teal)
+    }
+
+    .trend-val.down {
+      color: var(--accent)
+    }
+
+    .trend-val.flat {
+      color: var(--muted)
+    }
+
+    /* 成本拆解卡 */
+    .cost-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px
+    }
+
+    .cost-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--accent)
+    }
+
+    .cost-card-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .cost-card-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--accent);
+      line-height: 1;
+      margin: 4px 0 6px
+    }
+
+    .cost-card-desc {
+      font-size: 16px;
+      color: var(--ink2);
+      line-height: 1.7
+    }
+
+    /* 四大成本總覽 */
+    .cost-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px
+    }
+
+    .cost-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 20px;
+      text-align: center;
+      border-top: 4px solid var(--accent)
+    }
+
+    .cost-box:nth-child(2) {
+      border-top-color: var(--gold)
+    }
+
+    .cost-box:nth-child(3) {
+      border-top-color: var(--teal)
+    }
+
+    .cost-box:nth-child(4) {
+      border-top-color: var(--blue)
+    }
+
+    .cost-box-emoji {
+      font-size: 36px;
+      margin-bottom: 8px
+    }
+
+    .cost-box-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 6px
+    }
+
+    .cost-box-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55
+    }
+
+    /* 結論收尾卡 */
+    .conclusion {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    .conc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 18px 22px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      border-left: 5px solid var(--accent)
+    }
+
+    .conc-icon {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0
+    }
+
+    .conc-text h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px
+    }
+
+    .conc-text p {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.7
+    }
+
+    .quote-block {
+      border-left: 4px solid var(--accent);
+      padding: 14px 22px;
+      background: var(--bg2);
+      border-radius: 0 6px 6px 0;
+      margin: 18px 0;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.6
+    }
+
+    .wide-quote {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 26px 30px;
+      border-radius: 8px;
+      margin-top: 20px
+    }
+
+    .wide-quote p {
+      color: var(--bg);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45
+    }
+
+    .wide-quote .mini {
+      font-size: 16px;
+      color: rgba(250, 246, 240, .6);
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      letter-spacing: 1px
+    }
+
+    /* === Quiz / 互動選項 === */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .25s;
+      color: var(--ink2);
+      position: relative
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .06)
+    }
+
+    .qo-letter {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--accent);
+      width: 30px;
+      flex-shrink: 0;
+      line-height: 1.05
+    }
+
+    .qo-text {
+      display: block;
+      line-height: 1.55;
+      font-size: 15.5px
+    }
+
+    .qo-text strong {
+      font-size: 17px;
+      color: var(--ink)
+    }
+
+    .qo-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 400
+    }
+
+    .quiz-option.picked-correct {
+      border-color: var(--teal);
+      background: rgba(26, 122, 110, .1)
+    }
+
+    .quiz-option.picked-correct .qo-letter {
+      color: var(--teal)
+    }
+
+    .quiz-option.picked-wrong {
+      border-color: var(--accent);
+      background: rgba(192, 57, 43, .08);
+      opacity: .85
+    }
+
+    .quiz-option.show-correct {
+      border-color: var(--teal);
+      background: rgba(26, 122, 110, .1)
+    }
+
+    .quiz-option.show-correct .qo-letter {
+      color: var(--teal)
+    }
+
+    .quiz-option.show-correct::after {
+      content: '✓ 正解';
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal);
+      letter-spacing: 1px
+    }
+
+    .quiz-option.picked-wrong::after {
+      content: '✗';
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--accent)
+    }
+
+    /* === 成本拆解列表 === */
+    .cost-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+      color: var(--ink2);
+      font-family: var(--font-mono)
+    }
+
+    .cost-line.cost-total {
+      border-bottom: 0;
+      border-top: 2px solid var(--ink);
+      margin-top: 6px;
+      padding-top: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px
+    }
+
+    .cost-line.cost-total span:last-child {
+      color: var(--accent)
+    }
+
+    /* === 企業視角黑底敘述 === */
+    .biz-narrative {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 30px
+    }
+
+    .biz-col {
+      border-left: 2px solid var(--accent2);
+      padding-left: 22px
+    }
+
+    .biz-col-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--accent2);
+      margin-bottom: 12px
+    }
+
+    .biz-col p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(250, 246, 240, .82);
+      margin-bottom: 10px
+    }
+
+    .biz-col p strong {
+      color: #fff
+    }
+
+    @media (max-width:960px) {
+      .slide {
+        padding: 40px 28px 60px
+      }
+
+      .issue-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .aboutme,
+      .promise-grid,
+      .consult-grid,
+      .cost-grid,
+      .trend-grid,
+      .cost-overview,
+      .quiz-options,
+      .biz-narrative {
+        grid-template-columns: 1fr
+      }
+
+      .meme-layout {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="prog"></div>
+  <div id="ctr"><strong id="c">1</strong> / <strong id="t">53</strong></div>
+  <button class="nb" id="bp">←</button>
+  <button class="nb" id="bn">→</button>
+  <div id="chapters"></div>
+
+  <div id="slido" title="掃描 QR Code 進入 Slido 匿名提問">
+    <img src="slido_qr.png" alt="Slido 提問 QR Code">
+    <div class="slido-label">
+      <span class="slido-cta">想問就問<span class="slido-arrow"> →</span></span>
+      <span class="slido-sub">SLIDO · 匿名提問</span>
+    </div>
+  </div>
+
+  <div id="deck">
+
+    <!-- ============ 封面 ============ -->
+    <section class="slide cover">
+      <div class="kicker a0">NATIONAL TAICHUNG UNIVERSITY OF SCIENCE AND TECHNOLOGY · 2026</div>
+      <h1 class="mega a1">從校園到職場</h1>
+      <div class="rule rule-anim a2" style="margin-top:22px"></div>
+      <p class="h2 a3" style="margin-top:14px;max-width:880px">大學生一定要知道的職涯真相</p>
+      <div class="cover-meta a5" style="margin-top:10px;font-size:18px;"><span>講者</span>賴柏衡 Arth · 自由工作者 / 職涯諮詢師</div>
+      <div class="ticker-wrap">
+        <div class="ticker-inner">
+          <span class="ticker-item">AI 衝擊</span><span class="ticker-item">·</span>
+          <span class="ticker-item">JUNIOR 就業</span><span class="ticker-item">·</span>
+          <span class="ticker-item">哈佛研究</span><span class="ticker-item">·</span>
+          <span class="ticker-item">企業成本</span><span class="ticker-item">·</span>
+          <span class="ticker-item">核心求職思維</span><span class="ticker-item">·</span>
+          <span class="ticker-item">主管選擇</span><span class="ticker-item">·</span>
+          <span class="ticker-item">賽道思維</span><span class="ticker-item">·</span>
+          <span class="ticker-item">作品集</span><span class="ticker-item">·</span>
+          <span class="ticker-item">AI 衝擊</span><span class="ticker-item">·</span>
+          <span class="ticker-item">JUNIOR 就業</span><span class="ticker-item">·</span>
+          <span class="ticker-item">哈佛研究</span><span class="ticker-item">·</span>
+          <span class="ticker-item">企業成本</span><span class="ticker-item">·</span>
+          <span class="ticker-item">核心求職思維</span><span class="ticker-item">·</span>
+          <span class="ticker-item">主管選擇</span><span class="ticker-item">·</span>
+          <span class="ticker-item">賽道思維</span><span class="ticker-item">·</span>
+          <span class="ticker-item">作品集</span><span class="ticker-item">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 02 · About Me ============ -->
+    <section class="slide">
+      <div class="aboutme">
+        <div>
+          <div class="aboutme-en a0">ABOUT ME</div>
+          <h1 class="aboutme-title a1">賴柏衡 ARTH</h1>
+          <div class="rule rule-anim a2" style="margin:18px 0 0;height:3px;width:120px;background:var(--blue)"></div>
+          <div class="aboutme-list a3">
+            <div class="aboutme-row">
+              <div class="aboutme-role">自由工作者</div>
+              <div class="aboutme-tags">
+                品牌數位行銷策略<br>
+                網站營運、優化設計<br>
+                社群文案、SEO 文章撰寫<br>
+                商業提案、企劃策略
+              </div>
+            </div>
+            <div class="aboutme-row">
+              <div class="aboutme-role">職涯諮詢師</div>
+              <div class="aboutme-tags">
+                職業熱情、優勢探索<br>
+                個人卡關現況釐清<br>
+                履歷、面試技巧教學<br>
+                工作、技能成長陪跑
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="aboutme-photo a4"><img src="arth_portrait.jpg" alt="賴柏衡 Arth"></div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 03 · 過往教學經驗 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <div class="aboutme-en a0">TEACHING EXPERIENCE</div>
+        <h1 class="aboutme-title a1" style="margin-top:8px">過往教學經驗</h1>
+        <div class="rule rule-anim a2" style="margin:18px 0 0;height:3px;width:120px;background:var(--blue)"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:32px" class="a3">
+
+          <div
+            style="grid-column:span 2;background:var(--card-bg);border:1.5px solid var(--border);border-top:4px solid var(--blue);border-radius:8px;padding:18px 20px">
+            <div
+              style="display:inline-block;padding:3px 10px;background:var(--blue);color:#fff;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px">
+              職涯探索</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.4">104 僑生 i 就業博覽會
+            </div>
+            <div style="font-size:16px;color:var(--ink2);margin-top:4px;line-height:1.55">職涯探索工作坊</div>
+          </div>
+
+          <div
+            style="grid-column:span 2;background:var(--card-bg);border:1.5px solid var(--border);border-top:4px solid var(--teal);border-radius:8px;padding:18px 20px">
+            <div
+              style="display:inline-block;padding:3px 10px;background:var(--teal);color:#fff;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px">
+              專案管理</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.4">新北市青年局</div>
+            <div style="font-size:16px;color:var(--ink2);margin-top:4px;line-height:1.55">專案管理系列講座<br>觀念 / 簡報提案 / 工具應用
+            </div>
+          </div>
+
+          <div
+            style="grid-column:span 2;background:var(--card-bg);border:1.5px solid var(--border);border-top:4px solid var(--accent);border-radius:8px;padding:18px 20px">
+            <div
+              style="display:inline-block;padding:3px 10px;background:var(--accent);color:#fff;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px">
+              專案管理</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.4">商業思維學院</div>
+            <div style="font-size:16px;color:var(--ink2);margin-top:4px;line-height:1.55">專案管理實戰營教學</div>
+          </div>
+
+          <div
+            style="grid-column:span 3;background:var(--card-bg);border:1.5px solid var(--border);border-top:4px solid var(--gold);border-radius:8px;padding:18px 22px">
+            <div
+              style="display:inline-block;padding:3px 10px;background:var(--gold);color:#fff;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px">
+              職涯探索</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.4">國立成功大學管顧社</div>
+            <div style="font-size:16px;color:var(--ink2);margin-top:4px;line-height:1.55">職涯探索工作坊</div>
+          </div>
+
+          <div
+            style="grid-column:span 3;background:var(--card-bg);border:1.5px solid var(--border);border-top:4px solid var(--accent2);border-radius:8px;padding:18px 22px">
+            <div
+              style="display:inline-block;padding:3px 10px;background:var(--accent2);color:#fff;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px">
+              服務設計</div>
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-top:10px;line-height:1.4">私立輔仁大學</div>
+            <div style="font-size:16px;color:var(--ink2);margin-top:4px;line-height:1.55">服務設計講座 · 問卷設計 / 問卷分析</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ Slide 04 · 諮詢強項 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">我擅長的職涯議題</h1>
+        <p class="lead a2">如果你今天的困惑屬於以下任一個，今天的內容對你會特別有感，也歡迎會後找我聊聊</p>
+
+        <div class="consult-grid a3">
+          <div class="consult-card">
+            <div class="consult-head"><span class="ico">🏭</span>產業議題</div>
+            <ul>
+              <li>B2B 行銷 / 數位轉型策略</li>
+              <li>品牌策略 × 內容行銷</li>
+              <li>科技 / SaaS / 教育產業觀察</li>
+              <li>新創 / 中小企業 0→1 建立</li>
+              <li>產品經理（PM）方法論</li>
+            </ul>
+          </div>
+          <div class="consult-card">
+            <div class="consult-head"><span class="ico">💼</span>求職議題</div>
+            <ul>
+              <li>職涯探索 × 熱情與優勢挖掘</li>
+              <li>履歷定位（首份工作 / 跨領域）</li>
+              <li>面試訓練(技術、行為、談薪)</li>
+              <li>第一份工作的選擇邏輯</li>
+              <li>跨領域（文 / 理 / 商）轉換策略</li>
+            </ul>
+          </div>
+          <div class="consult-card">
+            <div class="consult-head"><span class="ico">🚀</span>工作議題</div>
+            <ul>
+              <li>工作卡關釐清（主管、團隊、績效）</li>
+              <li>技能組合與職涯路徑規劃</li>
+              <li>副業啟動 × 時間管理</li>
+              <li>遠端工作 × 高自由度職涯打法</li>
+              <li>個人品牌經營</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 05 · 三個承諾 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">今天你會帶走什麼</h1>
+        <p class="lead a2">三件事，90 分鐘後你帶回家</p>
+
+        <div class="promise-grid a3">
+          <div class="promise-card">
+            <div class="promise-num">01</div>
+            <div class="promise-tag">THE MARKET</div>
+            <div class="promise-title">了解市場現況</div>
+            <div class="promise-desc">
+              從哈佛研究看懂 AI 為何讓<strong>新鮮人特別難</strong>，並理解企業的三種成本（招募 / 培訓 / 試錯），不再被模糊的「缺工」說法誤導。
+            </div>
+            <div class="promise-meta">▸ 哈佛數據 × 企業成本帳</div>
+          </div>
+
+          <div class="promise-card">
+            <div class="promise-num">02</div>
+            <div class="promise-tag">YOUR EDGE</div>
+            <div class="promise-title">找到你的翻轉點</div>
+            <div class="promise-desc">
+              用「<strong>產業知識 × 硬實力 × 軟實力</strong>」三分法盤點自己，搞懂 AI 取代什麼、不取代什麼，把新鮮人的劣勢變成機會。
+            </div>
+            <div class="promise-meta">▸ 能力三分 × AI 地圖 × 破局思維</div>
+          </div>
+
+          <div class="promise-card">
+            <div class="promise-num">03</div>
+            <div class="promise-tag">THE PLAYBOOK</div>
+            <div class="promise-title">動手做的具體路徑</div>
+            <div class="promise-desc">
+              三步驟（<strong>拆職位 → 做作品集 → 找對主管</strong>）× 零預算學生 AI 工具箱 × 進公司後的長期心法，下週就能開始做。
+            </div>
+            <div class="promise-meta">▸ 三步驟 × AI 工具箱 × 長期能力</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 06 · 議題地圖 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">新鮮人跨入職場，有太多可以聊</h1>
+
+        <div class="issue-grid a3">
+          <div class="issue-card">
+            <div class="issue-emoji">🤖</div>
+            <div class="issue-title">AI 衝擊</div>
+            <div class="issue-desc">今年最新、最迫切</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">💰</div>
+            <div class="issue-title">薪資結構</div>
+            <div class="issue-desc">起薪差很多，為什麼</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🎓</div>
+            <div class="issue-title">科系定位</div>
+            <div class="issue-desc">你的科系值多少？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">👔</div>
+            <div class="issue-title">選公司 or 主管</div>
+            <div class="issue-desc">第一份工作的關鍵</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">📄</div>
+            <div class="issue-title">履歷 / 面試</div>
+            <div class="issue-desc">你賣的是什麼？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🎯</div>
+            <div class="issue-title">第一份工作</div>
+            <div class="issue-desc">求穩還是求快？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🧩</div>
+            <div class="issue-title">技能組合</div>
+            <div class="issue-desc">怎麼組合出護城河</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🧠</div>
+            <div class="issue-title">求職心態</div>
+            <div class="issue-desc">複利 vs 一次性投入</div>
+          </div>
+        </div>
+
+
+    </section>
+
+    <!-- ============ Slide 01-2 · 議題地圖 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">新鮮人跨入職場，有太多可以聊</h1>
+
+        <div class="issue-grid a3">
+          <div class="issue-card highlight">
+            <div class="issue-emoji">🤖</div>
+            <div class="issue-title">AI 衝擊</div>
+            <div class="issue-desc">今年最新、最迫切</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">💰</div>
+            <div class="issue-title">薪資結構</div>
+            <div class="issue-desc">起薪差很多，為什麼</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🎓</div>
+            <div class="issue-title">科系定位</div>
+            <div class="issue-desc">你的科系值多少？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">👔</div>
+            <div class="issue-title">選公司 or 主管</div>
+            <div class="issue-desc">第一份工作的關鍵</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">📄</div>
+            <div class="issue-title">履歷 / 面試</div>
+            <div class="issue-desc">你賣的是什麼？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🎯</div>
+            <div class="issue-title">第一份工作</div>
+            <div class="issue-desc">求穩還是求快？</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🧩</div>
+            <div class="issue-title">技能組合</div>
+            <div class="issue-desc">怎麼組合出護城河</div>
+          </div>
+          <div class="issue-card">
+            <div class="issue-emoji">🧠</div>
+            <div class="issue-title">求職心態</div>
+            <div class="issue-desc">複利 vs 一次性投入</div>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">每一個議題都可以單獨談 2 小時，但 <strong>這幾年的最大變數是
+            AI</strong>，也是最衝擊職場的一大議題。。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 02 · AI 衝擊轉場 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center">
+        <div class="kicker a0" style="color:var(--accent2)">TURNING POINT · 2023–2025</div>
+        <h1 class="mega a1" style="margin-top:24px">這幾年<br>一切被 <strong style="color:var(--accent2)">AI</strong> 重新定義
+        </h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+        <p class="a3"
+          style="margin-top:28px;font-size:20px;color:rgba(250,246,240,.75);line-height:1.7;max-width:820px;margin-left:auto;margin-right:auto">
+          先來從數據看 AI 對新鮮人產業的實質影響</p>
+      </div>
+    </section>
+
+    <!-- ============ Slide 03 · 梗圖 ============ -->
+    <section class="slide">
+      <div class="meme-layout">
+        <img class="meme-img a0" src="meme_job_experience.jpg" alt="沒經驗循環梗圖 · 求職者與雇主的對話">
+        <div class="meme-side">
+          <div class="kicker a0">OPENING · 你一定看過這張</div>
+          <h2 class="a1">不只是迷因，<br>更是目前求職市場的<strong style="color:var(--accent)">日常</strong></h2>
+          <p class="a2">沒經驗 → 需要學經驗 → 但企業要<strong>有經驗的</strong>狀況<br>這個循環對新鮮人從來都存在。</p>
+          <p class="a3">但 2023 年後，它變得<strong style="color:var(--accent)">更嚴重</strong>了，因為企業多了一個選項：<strong>「這件事讓 AI
+              做就好」</strong>。</p>
+          <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">接下來的實際產業數據，來自哈佛經濟學博士於 2025 年發布的研究。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 04 · 哈佛研究介紹 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h2 a1">Generative AI as Seniority-Biased Technological Change:
+          <br>Evidence from U.S. R´esum´e and Job Posting Data 報告
+        </h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px" class="a2">
+          <div class="cost-card" style="border-left-color:var(--blue);padding:22px 24px">
+            <div class="cost-card-title">📜 研究來源 Seyed M. Hosseini; Guy Lichtinger</div>
+            <p style="font-size:14.5px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              <strong>哈佛大學經濟學博士研究</strong><br>
+              2025 年發表<br>
+              使用跨產業企業雇用資料追蹤 AI 採用與雇用結構變化
+            </p>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--accent);padding:22px 24px">
+            <div class="cost-card-title">🎯 研究問題</div>
+            <p style="font-size:14.5px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              ChatGPT（2022/11）發布後<br>
+              <strong>AI 是否實質影響了 Junior 職位的雇用？</strong><br>
+              哪些族群受衝擊最大？
+            </p>
+          </div>
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:22px;padding:22px 28px">
+          <p style="font-size:19px">結論預告：<strong style="color:var(--accent2)">Junior 就業指標在 ChatGPT 後明顯停滯，尤其 22–25
+              歲是衝擊最大族群</strong></p>
+          <div class="mini">接下來四頁用四張圖證實這個結論</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 05 · 數據 1 Junior vs Senior ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">2023 之前，兩條線一起漲；之後就分岔了</h1>
+
+        <div class="ds-wrap a2" style="padding:16px 22px;margin-top:14px">
+          <svg class="ds-chart" viewBox="0 0 920 400" preserveAspectRatio="xMidYMid meet">
+            <!-- Y axis gridlines -->
+            <g class="ds-grid">
+              <line x1="70" x2="870" y1="340" y2="340" />
+              <line x1="70" x2="870" y1="284" y2="284" />
+              <line x1="70" x2="870" y1="227" y2="227" />
+              <line x1="70" x2="870" y1="171" y2="171" />
+              <line x1="70" x2="870" y1="114" y2="114" />
+              <line x1="70" x2="870" y1="58" y2="58" />
+            </g>
+            <!-- Axes -->
+            <line class="ds-axis" x1="70" x2="870" y1="340" y2="340" />
+            <line class="ds-axis" x1="70" x2="70" y1="30" y2="340" />
+            <!-- Y labels -->
+            <text class="ds-axis-label" x="62" y="344" text-anchor="end">0</text>
+            <text class="ds-axis-label" x="62" y="288" text-anchor="end">.1</text>
+            <text class="ds-axis-label" x="62" y="231" text-anchor="end">.2</text>
+            <text class="ds-axis-label" x="62" y="175" text-anchor="end">.3</text>
+            <text class="ds-axis-label" x="62" y="118" text-anchor="end">.4</text>
+            <text class="ds-axis-label" x="62" y="62" text-anchor="end">.5</text>
+            <text class="ds-axis-label" x="36" y="180" text-anchor="middle" transform="rotate(-90,36,180)">平均雇用量 (%
+              變化)</text>
+            <!-- X labels -->
+            <text class="ds-axis-label" x="70" y="358" text-anchor="middle">2015</text>
+            <text class="ds-axis-label" x="149" y="358" text-anchor="middle">2016</text>
+            <text class="ds-axis-label" x="228" y="358" text-anchor="middle">2017</text>
+            <text class="ds-axis-label" x="307" y="358" text-anchor="middle">2018</text>
+            <text class="ds-axis-label" x="386" y="358" text-anchor="middle">2019</text>
+            <text class="ds-axis-label" x="465" y="358" text-anchor="middle">2020</text>
+            <text class="ds-axis-label" x="544" y="358" text-anchor="middle">2021</text>
+            <text class="ds-axis-label" x="623" y="358" text-anchor="middle">2022</text>
+            <text class="ds-axis-label" x="702" y="358" text-anchor="middle">2023</text>
+            <text class="ds-axis-label" x="781" y="358" text-anchor="middle">2024</text>
+            <text class="ds-axis-label" x="860" y="358" text-anchor="middle">2025</text>
+            <!-- ChatGPT launch line -->
+            <line class="ds-launch" x1="702" x2="702" y1="30" y2="340" />
+            <text class="ds-launch-label" x="702" y="22" text-anchor="middle">ChatGPT launch (2022/11)</text>
+            <!-- Senior line (blue) -->
+            <path class="ds-line ds-senior"
+              d="M70,340 L149,323 L228,300 L307,273 L386,238 L465,216 L544,193 L623,159 L702,115 L781,70 L860,47" />
+            <!-- Junior line (red) -->
+            <path class="ds-line ds-junior delay"
+              d="M70,340 L149,318 L228,295 L307,267 L386,244 L465,216 L544,216 L623,199 L702,182 L781,182 L860,205" />
+            <!-- data points Junior -->
+            <circle class="ds-pt j" cx="70" cy="340" r="4">
+              <title>2015 · Junior 0%</title>
+            </circle>
+            <circle class="ds-pt j" cx="465" cy="216" r="4">
+              <title>2020 · Junior +22%</title>
+            </circle>
+            <circle class="ds-pt j" cx="702" cy="182" r="5">
+              <title>2023 ChatGPT · Junior +28%</title>
+            </circle>
+            <circle class="ds-pt j" cx="860" cy="205" r="5">
+              <title>2025 · Junior +24% (下降)</title>
+            </circle>
+            <!-- data points Senior -->
+            <circle class="ds-pt s" cx="70" cy="340" r="4">
+              <title>2015 · Senior 0%</title>
+            </circle>
+            <circle class="ds-pt s" cx="465" cy="216" r="4">
+              <title>2020 · Senior +22%</title>
+            </circle>
+            <circle class="ds-pt s" cx="702" cy="115" r="5">
+              <title>2023 ChatGPT · Senior +40%</title>
+            </circle>
+            <circle class="ds-pt s" cx="860" cy="47" r="5">
+              <title>2025 · Senior +52% (持續上升)</title>
+            </circle>
+          </svg>
+          <div style="display:flex;gap:28px;margin-top:14px;justify-content:center;font-size:13.5px">
+            <div><span class="ds-legend-rect" style="background:var(--accent)"></span><strong
+                style="color:var(--accent)">Junior</strong> <span style="color:var(--muted)">初階職位</span></div>
+            <div><span class="ds-legend-rect" style="background:var(--blue)"></span><strong
+                style="color:var(--blue)">Senior</strong> <span style="color:var(--muted)">資深以上職位</span></div>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:14px;font-size:15px">ChatGPT 發布前 Junior 跟 Senior 的招募數幾乎同步成長；之後
+          Senior
+          繼續上升，<strong>Junior 則停滯、甚至開始下降</strong>。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 06 · 數據 2 Adopters DiD ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">導入 AI 的公司，Junior 雇用差距更明顯</h1>
+        <p class="lead a2" style="margin-top:10px">同一家 AI 採用公司裡，Junior 比 Senior 雇用明顯減少</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:24px;margin-top:24px" class="a3">
+          <div
+            style="background:var(--ink);color:var(--bg);border-radius:12px;padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+            <div
+              style="font-family:var(--font-mono);font-size:16px;color:var(--accent2);letter-spacing:2px;margin-bottom:8px">
+              TRIPLE-DIFFERENCE</div>
+            <div class="big-stat" style="color:var(--accent2)">-13<span style="font-size:.55em">%</span></div>
+            <div style="margin-top:14px;font-size:16px;color:rgba(250,246,240,.85);line-height:1.6">AI 採用公司的
+              Junior<br>雇用增長少於 Senior</div>
+          </div>
+
+          <div class="ds-wrap" style="padding:20px 24px;margin-top:0">
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px">2023 後相對變化（比對未採用 AI 公司為
+              基準）</div>
+            <div class="trend-row">
+              <div class="trend-age">Adopter · Junior</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down"
+                  style="--w:60%;position:absolute;right:0;background:linear-gradient(-90deg,var(--accent),var(--accent2))">
+                </div>
+              </div>
+              <div class="trend-val down">-6%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">Non-Adopter · Junior</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar flat" style="--w:8%"></div>
+              </div>
+              <div class="trend-val flat">≈0</div>
+            </div>
+            <div style="height:8px"></div>
+            <div class="trend-row">
+              <div class="trend-age">Adopter · Senior</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:68%"></div>
+              </div>
+              <div class="trend-val up">+7%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">Non-Adopter · Senior</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:60%"></div>
+              </div>
+              <div class="trend-val up">+6%</div>
+            </div>
+            <p style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.6">* 數據為研究原文 DiD / Triple-DiD
+              估計值（簡化呈現）</p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:18px;font-size:15px"> Senior 職招募數，在導入 AI 公司跟未導入 AI 公司差不多；但<strong>
+            Junior 在導入 AI 公司顯著減少</strong>，AI 確實在取代 Junior 的工作。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 07 · 數據 3 四個職業 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">不是所有職業都受衝擊，<strong style="color:var(--accent)">白領 × 年輕族群</strong>影響最大</h1>
+        <p class="lead a2" style="margin-top:10px">四個職業、不同年齡層的雇用變化（以 2022/10 為 1.0 基準）</p>
+
+        <div class="trend-grid a3">
+
+          <div class="trend-card" style="border-left:4px solid var(--accent)">
+            <div class="trend-card-title">📢 行銷 / 業務經理 <span
+                style="font-size:12px;color:var(--accent);font-weight:400;margin-left:6px">受衝擊最大</span></div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:60%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-13%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:10%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-2%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:10%"></div>
+              </div>
+              <div class="trend-val up">+2%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:55%"></div>
+              </div>
+              <div class="trend-val up">+11%</div>
+            </div>
+          </div>
+
+          <div class="trend-card" style="border-left:4px solid var(--teal)">
+            <div class="trend-card-title">🏭 產線管理 <span
+                style="font-size:12px;color:var(--teal);font-weight:400;margin-left:6px">全齡段上升</span></div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:55%"></div>
+              </div>
+              <div class="trend-val up">+11%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:35%"></div>
+              </div>
+              <div class="trend-val up">+7%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:60%"></div>
+              </div>
+              <div class="trend-val up">+12%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:75%"></div>
+              </div>
+              <div class="trend-val up">+15%</div>
+            </div>
+          </div>
+
+          <div class="trend-card" style="border-left:4px solid var(--gold)">
+            <div class="trend-card-title">📦 倉儲文職 <span
+                style="font-size:12px;color:var(--gold);font-weight:400;margin-left:6px">平穩上升</span></div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:40%"></div>
+              </div>
+              <div class="trend-val up">+8%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:20%"></div>
+              </div>
+              <div class="trend-val up">+4%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:50%"></div>
+              </div>
+              <div class="trend-val up">+10%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:55%"></div>
+              </div>
+              <div class="trend-val up">+11%</div>
+            </div>
+          </div>
+
+          <div class="trend-card" style="border-left:4px solid var(--blue)">
+            <div class="trend-card-title">🏥 醫療照護 <span
+                style="font-size:12px;color:var(--blue);font-weight:400;margin-left:6px">Junior 反而上升</span></div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:85%"></div>
+              </div>
+              <div class="trend-val up">+20%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:40%"></div>
+              </div>
+              <div class="trend-val up">+8%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:45%"></div>
+              </div>
+              <div class="trend-val up">+9%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:50%"></div>
+              </div>
+              <div class="trend-val up">+10%</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="quote-block a4" style="margin-top:14px;font-size:15px">規則：<strong>知識密集型 + 可標準化 + 白領</strong> 職位的
+          Junior 最脆弱；<strong>需要高人際互動 / 現場執行</strong> 的工作反而沒事。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 08 · 數據 4 SW Dev + 客服 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1"><strong style="color:var(--accent)">軟體產業</strong>影響幅度更大</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" class="a2">
+
+          <div class="ds-wrap" style="padding:20px 24px;margin-top:0">
+            <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px">💻 軟體工程師</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:12px;font-family:var(--font-mono)">HEADCOUNT
+              CHANGE (2022–2025)</div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:75%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-19%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:20%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-5%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:35%"></div>
+              </div>
+              <div class="trend-val up">+7%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35–40</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:45%"></div>
+              </div>
+              <div class="trend-val up">+9%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">41–49</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:65%"></div>
+              </div>
+              <div class="trend-val up">+14%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">50+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:35%"></div>
+              </div>
+              <div class="trend-val up">+7%</div>
+            </div>
+          </div>
+
+          <div class="ds-wrap" style="padding:20px 24px;margin-top:0">
+            <div style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px">🎧 客戶服務</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:12px;font-family:var(--font-mono)">HEADCOUNT
+              CHANGE (2022–2025)</div>
+            <div class="trend-row">
+              <div class="trend-age">22–25</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:50%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-12%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">26–30</div>
+              <div class="trend-bar-track" style="position:relative">
+                <div class="trend-bar down" style="--w:20%;position:absolute;right:0"></div>
+              </div>
+              <div class="trend-val down">-5%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">31–34</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:20%"></div>
+              </div>
+              <div class="trend-val up">+4%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">35–40</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:55%"></div>
+              </div>
+              <div class="trend-val up">+12%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">41–49</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:40%"></div>
+              </div>
+              <div class="trend-val up">+8%</div>
+            </div>
+            <div class="trend-row">
+              <div class="trend-age">50+</div>
+              <div class="trend-bar-track">
+                <div class="trend-bar up" style="--w:10%"></div>
+              </div>
+              <div class="trend-val up">+2%</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:18px;padding:20px 28px">
+          <p style="font-size:18px">22–25 歲的軟體工程師 <strong style="color:var(--accent2)">招數數下降約
+              19%</strong>，工作「感覺難找」背後反映市場結構性變化。</p>
+          <div class="mini">Mid-Career 反而上升：AI 讓資深工程師的產出放大、junior 需求減少</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 09 · 數據小結 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">哈佛研究告訴我們三件事</h1>
+
+        <div class="conclusion a2" style="margin-top:28px">
+          <div class="conc-row">
+            <div class="conc-icon">📉</div>
+            <div class="conc-text">
+              <h3>1. Junior 雇用在 ChatGPT 後停滯 / 下滑</h3>
+              <p>Senior 持續上升，Junior 從 2023 起走平、甚至下跌</p>
+            </div>
+          </div>
+          <div class="conc-row" style="border-left-color:var(--gold)">
+            <div class="conc-icon">🏢</div>
+            <div class="conc-text">
+              <h3>2. 採用 AI 的公司衝擊更大（-13%）</h3>
+              <p>同一家公司裡，Junior 比 Senior 增長少 13%，<strong>AI 開始取代 Junior 過去在做的事</strong></p>
+            </div>
+          </div>
+          <div class="conc-row" style="border-left-color:var(--teal)">
+            <div class="conc-icon">🎯</div>
+            <div class="conc-text">
+              <h3>3. 22–25 歲 × 白領 × 可標準化 = 最脆弱組合</h3>
+              <p>軟體工程、行銷、客服都中，<strong>需要高度人際互動 / 現場執行</strong> 的工作反而不受影響</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 16 · 企業視角｜黑底敘述（NEW） ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;width:100%">
+        <div class="kicker a0" style="color:var(--accent2)">EMPLOYER PERSPECTIVE · 換你當老闆</div>
+        <h1 class="mega a1" style="margin-top:18px;font-size:clamp(34px,4.6vw,60px);color:var(--bg);line-height:1.12">
+          如果你是老闆<br>你會花<strong style="color:var(--accent2)">多少</strong>養一個 Junior？
+        </h1>
+        <div class="a2" style="margin-top:22px;height:2px;width:100px;background:var(--accent)"></div>
+
+        <div class="biz-narrative a3">
+          <div class="biz-col">
+            <div class="biz-col-tag">FINANCE · 財務角度</div>
+            <p>員工的<strong>「月薪」從來不是公司真正的支出。</strong></p>
+            <p>勞保、健保、勞退、年終分攤、設備、教育訓練 ── 這些<strong>法定 + 福利成本</strong>就讓帳面再加 <strong>30–40%</strong>。</p>
+            <p style="font-size:14px;color:rgba(250,246,240,.6)">＊ 一個會計上的常識：<strong style="color:#fff">薪資 ×
+                1.3–1.5</strong> 才是雇主真實月成本</p>
+          </div>
+          <div class="biz-col" style="border-left-color:var(--gold)">
+            <div class="biz-col-tag" style="color:var(--gold)">HR · 用人角度</div>
+            <p>更別說<strong>招募成本、管理時間、試錯損失</strong>都還沒算進來。</p>
+            <p>業界估計：每招錯一個人，平均損失 <strong>= 該職位 1.5–2 倍年薪</strong>，因為主管時間 + 同事帶人 + 機會成本通通賠進去。</p>
+            <p style="font-size:14px;color:rgba(250,246,240,.6)">＊ 所以面試官比你還怕招到不適合的人</p>
+          </div>
+        </div>
+
+        <p class="a4"
+          style="margin-top:30px;font-size:18px;color:rgba(250,246,240,.72);font-family:'Noto Serif TC',serif;font-style:italic">
+          老闆心裡那本帳，永遠跟你想的不一樣 →
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Slide 17 · 思考題（互動）（NEW） ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <div class="kicker a0">QUIZ · 思考題</div>
+        <h1 class="h1 a1" style="margin-top:8px">
+          招募一個月薪 <strong style="color:var(--accent)">4 萬元</strong>的員工<br>
+          企業實質要付出的成本約為多少？
+        </h1>
+
+
+        <div class="quiz-options a3" style="margin-top:24px">
+          <button class="quiz-option" onclick="quizPick(this,false)">
+            <span class="qo-letter">A</span>
+            <span class="qo-text"><strong>約 4 萬元</strong>
+          </button>
+          <button class="quiz-option" onclick="quizPick(this,false)">
+            <span class="qo-letter">B</span>
+            <span class="qo-text"><strong>約 4.4 – 4.6 萬元</strong>
+          </button>
+          <button class="quiz-option" onclick="quizPick(this,false)">
+            <span class="qo-letter">C</span>
+            <span class="qo-text"><strong>約 5 – 5.5 萬元</strong>
+          </button>
+          <button class="quiz-option" onclick="quizPick(this,true)">
+            <span class="qo-letter">D</span>
+            <span class="qo-text"><strong>約 6 萬元以上</strong>
+          </button>
+        </div>
+
+        <p class="a4" style="margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center">
+          ＊以台灣 2025 年法定費率 + 一般白領職位常見福利推估
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ Slide 18 · 答案揭曉（NEW） ============ -->
+    <section class="slide">
+      <div style="max-width:1180px;margin:0 auto;width:100%">
+        <div class="kicker a0" style="color:var(--teal)">ANSWER · 答案揭曉</div>
+        <h1 class="h1 a1" style="margin-top:6px">
+          <strong style="color:var(--teal)">D</strong>　·　約 <strong style="color:var(--teal)">6 萬元以上</strong>，才是真正的「員工成本」
+        </h1>
+
+        <div class="a3"
+          style="margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:stretch">
+
+          <div style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:22px 26px">
+            <div
+              style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:10px">
+              月薪 NT$ 40,000 · 雇主實際支出拆解
+            </div>
+            <div class="cost-line"><span>月薪</span><span>40,000</span></div>
+            <div class="cost-line"><span>勞保（雇主負擔約 7.35%）</span><span>+ 2,940</span></div>
+            <div class="cost-line"><span>健保（雇主負擔約 60%）</span><span>+ 1,240</span></div>
+            <div class="cost-line"><span>勞退提撥 6%</span><span>+ 2,400</span></div>
+            <div class="cost-line"><span>年終 1.5 個月分攤</span><span>+ 5,000</span></div>
+            <div class="cost-line"><span>設備 / 教育訓練 / 福利</span><span>+ 2,500</span></div>
+            <div class="cost-line"><span>招募成本分攤（年薪 15–20% / 12）</span><span>+ 5,500</span></div>
+            <div class="cost-line cost-total"><span>實際月成本</span><span>≈ 59,580</span></div>
+            <div style="margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6">
+              ＊ 尚未計入主管帶人時間、團隊協作損耗、試錯成本等<strong>隱形成本</strong>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:var(--ink);color:var(--bg);padding:22px 24px;border-radius:10px">
+              <div
+                style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--accent2);margin-bottom:8px">
+                關鍵概念
+              </div>
+              <p
+                style="font-size:19px;line-height:1.45;color:var(--bg);font-family:'Noto Serif TC',serif;font-weight:700">
+                1 元月薪 ≈ <span style="color:var(--accent2)">1.5 元</span>雇主成本
+              </p>
+              <p style="font-size:13px;color:rgba(250,246,240,.65);margin-top:8px;font-family:var(--font-mono)">
+                Salary × 1.5 ≈ True Cost
+              </p>
+            </div>
+            <p style="font-size:15px;line-height:1.75;color:var(--ink2);margin:0">
+              你跟老闆要 4 萬，老闆心裡算的是 <strong>6 萬以上</strong>。<br>
+              因此實質上對老闆來說產出價值必須<strong>大於 6 萬</strong> ，<strong style="color:var(--accent)">否則老闆是賠錢的</strong>。
+            </p>
+            <div class="quote-block" style="font-size:14.5px;margin:0">
+              這就是為什麼 AI 出現後，企業會優先思考：<br>
+              「這 6 萬的位置，是不是能用 <strong>AI ＋ 1 個 Senior</strong> 取代？」
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 10 · 企業視角帳本 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">招募實質還隱藏更多隱形成本</h1>
+        <p class="lead a2" style="margin-top:10px">因為對企業來說，<strong>招募 Junior 的真實成本遠超你想像</strong></p>
+
+        <div class="cost-overview a3">
+          <div class="cost-box">
+            <div class="cost-box-emoji">🔍</div>
+            <div class="cost-box-title">招募成本</div>
+            <div class="cost-box-desc">找人 / 面試 / onboarding 都花錢</div>
+          </div>
+          <div class="cost-box">
+            <div class="cost-box-emoji">🎓</div>
+            <div class="cost-box-title">培訓成本</div>
+            <div class="cost-box-desc">6–12 個月才獨立，主管要教</div>
+          </div>
+          <div class="cost-box">
+            <div class="cost-box-emoji">⚠️</div>
+            <div class="cost-box-title">試錯成本</div>
+            <div class="cost-box-desc">錯誤雇用率高，每次都是損失</div>
+          </div>
+          <div class="cost-box">
+            <div class="cost-box-emoji">⏰</div>
+            <div class="cost-box-title">管理成本</div>
+            <div class="cost-box-desc">主管花時間帶人，產能被稀釋</div>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">
+          這四項都是「隱形成本」，不會出現在實際成本帳務上，但企業主心裡都在算。
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 11 · 招募成本拆解 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🔍 招募成本｜光是找到人就要花錢</h1>
+
+        <div class="cost-grid a2" style="margin-top:26px">
+          <div class="cost-card">
+            <div class="cost-card-title">⏱ 時間成本</div>
+            <div class="cost-card-num">2–3 個月</div>
+            <div class="cost-card-desc">從開出職缺到人到位，平均需要 2–3 個月。期間職位空缺、業務受影響</div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--gold)">
+            <div class="cost-card-title">💵 金錢成本</div>
+            <div class="cost-card-num" style="color:var(--gold)">年薪 15–25%</div>
+            <div class="cost-card-desc">104 刊登費、獵頭費、面試時間成本，一個 60 萬年薪的職位，招募成本約 10–15 萬</div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal)">
+            <div class="cost-card-title">🧑‍💼 HR 工時</div>
+            <div class="cost-card-num" style="color:var(--teal)">約 40–60 小時</div>
+            <div class="cost-card-desc">履歷篩選、電話初試、現場面試、審核、發 offer，HR 與主管的時間加總</div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--blue)">
+            <div class="cost-card-title">📉 機會成本</div>
+            <div class="cost-card-num" style="color:var(--blue)">業務延遲</div>
+            <div class="cost-card-desc">等人到位的期間，該做的專案延後、客戶等待，有時這個成本比薪水還高</div>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:18px;font-size:15px">招一個 junior
+          的「<strong>純招募費用</strong>」就可能超過他三個月薪水。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 12 · 培訓成本拆解 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🎓 培訓成本｜「學經驗」的帳單誰付？</h1>
+
+        <div class="cost-grid a2" style="margin-top:26px">
+          <div class="cost-card">
+            <div class="cost-card-title">⏳ 獨立作業期</div>
+            <div class="cost-card-num">6–12 個月</div>
+            <div class="cost-card-desc">Junior 從報到到能獨立交付成果，<strong>這段期間薪水都是公司「投資」</strong></div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--gold)">
+            <div class="cost-card-title">👔 主管帶人工時</div>
+            <div class="cost-card-num" style="color:var(--gold)">每週 5–10 hr</div>
+            <div class="cost-card-desc">1:1、code review、問題解答、教流程，<strong>主管的時薪往往是 junior 的 3–5 倍</strong></div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal)">
+            <div class="cost-card-title">📉 團隊生產力</div>
+            <div class="cost-card-num" style="color:var(--teal)">下降 10–20%</div>
+            <div class="cost-card-desc">新人 onboarding 期間，團隊整體速度變慢，資深成員要分心帶</div>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--blue)">
+            <div class="cost-card-title">💸 實質淨投入</div>
+            <div class="cost-card-num" style="color:var(--blue)">約 60–100 萬</div>
+            <div class="cost-card-desc">合計 6 個月薪水 + 主管時間 + 團隊拖累，<strong>這是一個 junior 在「能回本前」的真實投入</strong></div>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:18px;font-size:15px">所以「用 AI 直接做一部分 junior
+          的事」對企業來說很合理，API 費用一個月幾千塊，不用訓練。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 13 · 試錯成本 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">⚠️ 試錯成本，錯誤雇用的真實代價</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:22px;margin-top:22px;align-items:center"
+          class="a2">
+          <div style="background:var(--ink);color:var(--bg);border-radius:12px;padding:24px;text-align:center">
+            <div
+              style="font-family:var(--font-mono);font-size:12px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px">
+              ERROR HIRING RATE</div>
+            <div class="big-stat" style="color:var(--accent2);font-size:clamp(68px,9vw,120px)">30–50<span
+                style="font-size:.5em">%</span></div>
+            <div style="margin-top:10px;font-size:14px;color:rgba(250,246,240,.85);line-height:1.55">Junior 錯誤雇用率<br>（1
+              年內離職 / 不符預期）</div>
+          </div>
+
+          <div>
+            <p style="font-weight:700;font-size:14px;color:var(--ink);margin-bottom:10px">一次錯誤雇用的成本結構：</p>
+            <div class="cost-card" style="margin-bottom:8px;padding:10px 16px">
+              <div style="font-weight:700;font-size:13.5px;color:var(--ink)">💰 已支付薪水</div>
+              <div style="font-size:12.5px;color:var(--ink2);margin-top:2px">3–6 個月薪資直接損失</div>
+            </div>
+            <div class="cost-card" style="margin-bottom:8px;padding:10px 16px;border-left-color:var(--gold)">
+              <div style="font-weight:700;font-size:13.5px;color:var(--ink)">🧑‍🤝‍🧑 團隊拖累 + 客戶關係</div>
+              <div style="font-size:12.5px;color:var(--ink2);margin-top:2px">同事要接他的工作，服務斷裂損失信任</div>
+            </div>
+            <div class="cost-card" style="padding:10px 16px;border-left-color:var(--blue)">
+              <div style="font-weight:700;font-size:13.5px;color:var(--ink)">🔁 重新招募</div>
+              <div style="font-size:12.5px;color:var(--ink2);margin-top:2px">整個循環再跑一次，再 2–3 個月</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:14px;font-size:14.5px">
+          這就是為什麼<strong>企業寧可空缺也不將就</strong>，錯誤雇用的代價遠大於空職缺。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 14 · 企業理性選擇 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">所以企業在想什麼？</h1>
+        <p class="lead a2" style="margin-top:10px">三個理性選擇，每一個都對 Junior 不利</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);text-align:left;padding:24px 22px">
+            <div class="cost-box-emoji">🤖</div>
+            <div class="cost-box-title">讓 AI 做 Junior 的事</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:10px">資料整理、初階分析、模板化產出<br><strong
+                style="color:var(--accent)">AI Token 費用遠小於 Junior 薪資成本</strong></p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);text-align:left;padding:24px 22px">
+            <div class="cost-box-emoji">👔</div>
+            <div class="cost-box-title">只招有經驗的</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:10px">Mid-career
+              馬上能做、不用教、風險低<br><strong style="color:var(--accent)">即使貴一點，投資報酬率還是比較好</strong></p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);text-align:left;padding:24px 22px">
+            <div class="cost-box-emoji">⭐</div>
+            <div class="cost-box-title">Junior 只招「最合適的那 5%」</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              既然要付訓練成本，就要選最高潛力的<br><strong style="color:var(--accent)">競爭變得極端</strong></p>
+          </div>
+        </div>
+
+        <div class="wide-quote a4" style="margin-top:22px;padding:22px 28px">
+          <p style="font-size:18px">對企業來說這是<strong style="color:var(--accent2)">理性的</strong>，但對 junior 工作者來說，市場變成<strong
+              style="color:var(--accent2)">兩種人的戰場</strong>：頂尖的、和跟 AI 合作得好的。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 15 · 商管視角結語 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">你跟企業的需求<strong style="color:var(--accent)">有了更大的衝突</strong></h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px" class="a2">
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:24px;border-top:4px solid var(--muted)">
+            <div
+              style="font-weight:700;font-size:16px;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+              🎓 你的需求</div>
+            <ul style="list-style:none;font-size:14.5px;line-height:2;color:var(--ink2)">
+              <li>▸ 「我需要一份工作學經驗」</li>
+              <li>▸ 「我只要有機會就會努力」</li>
+              <li>▸ 「給我試試看」</li>
+              <li>▸ 「薪水可以談」</li>
+            </ul>
+          </div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:24px;border-top:4px solid var(--accent)">
+            <div
+              style="font-weight:700;font-size:16px;color:var(--ink);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+              🏢 企業的需求</div>
+            <ul style="list-style:none;font-size:14.5px;line-height:2;color:var(--ink2)">
+              <li>▸ 「我需要立刻能做事的人」</li>
+              <li>▸ 「我不想付訓練成本」</li>
+              <li>▸ 「我不想承擔錯誤雇用風險」</li>
+              <li>▸ 「AI 能做的我不找人」</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:24px;padding:22px 28px">
+          <p style="font-size:19px">所以真正的問題不是「有沒有缺」，而是<strong style="color:var(--accent2)">你能不能證明自己不是風險</strong>。</p>
+          <div class="mini">這就是接下來要給你的，破解方法。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 22 · 拉回信心 · 你的兩個優勢 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">但你擁有的優勢</h1>
+        <p class="lead a2" style="margin-top:10px">聽完前面很沈重？你同時有屬於這一代的優勢</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--teal);padding:28px 30px">
+            <div style="font-size:42px;margin-bottom:10px">📱</div>
+            <div style="font-weight:700;font-size:20px;color:var(--ink);margin-bottom:8px">數位時代自然學習者</div>
+            <p style="font-size:14.5px;color:var(--ink2);line-height:1.8">你從小用 Google、YouTube、ChatGPT 長大，<strong
+                style="color:var(--teal)">吸收新工具的速度是老鳥的 3–5 倍</strong>，其他老鳥還在「學用 AI」，但 AI 可能已經是你「生活的一部分」。</p>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--blue);padding:28px 30px">
+            <div style="font-size:42px;margin-bottom:10px">💡</div>
+            <div style="font-weight:700;font-size:20px;color:var(--ink);margin-bottom:8px">沒有舊規則的包袱</div>
+            <p style="font-size:14.5px;color:var(--ink2);line-height:1.8">老鳥容易被「過去怎麼做」綁住，你可以直接跳到「<strong
+                style="color:var(--blue)">現在該怎麼做</strong>」，並用跨界組合、破框思考、重新定義流程，這些都是你的天生特權。</p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">AI
+          時代重新洗牌，<strong>規則變了，年資的優勢就被稀釋了</strong>，剩下的是誰能更快、更好得應用新工具、且更大膽想新方法。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 23 · 過場 · 如何反過來突破 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center">
+        <h1 class="mega a1" style="margin-top:20px">那，怎麼把這兩個優勢<br>轉變成<strong
+            style="color:var(--accent2)">企業要的價值</strong>？</h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+        <p class="a3" style="margin-top:28px;font-size:19px;color:rgba(250,246,240,.75);line-height:1.7">
+          先搞懂企業口中的「價值」，由什麼組成</p>
+      </div>
+    </section>
+
+    <!-- ============ Slide 24 · 能力三分法總覽 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">企業口中的「價值」源自三種能力</h1>
+        <p class="lead a2" style="margin-top:10px">先搞懂規則，你才能更快、更好得發展</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:28px 24px;text-align:left">
+            <div class="cost-box-emoji">🏭</div>
+            <div class="cost-box-title">產業知識</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:8px">了解一個產業怎麼運作，商業模型、供應鏈、客戶、法規、趨勢
+            </p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:28px 24px;text-align:left">
+            <div class="cost-box-emoji">🔧</div>
+            <div class="cost-box-title">硬實力</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:8px">可被測量、可被認證，程式、會計、外語、設計、證照</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:28px 24px;text-align:left">
+            <div class="cost-box-emoji">🤝</div>
+            <div class="cost-box-title">軟實力</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:8px">人際關係、處理模糊情境、判斷，溝通、談判、衝突、自驅</p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:24px;font-size:15.5px">接下來三頁，一個一個拆給你看。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 25 · 產業知識 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🏭 產業知識｜產業運作的底層規則</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px" class="a2">
+          <div class="cost-card" style="border-left-color:var(--accent);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📖 範圍涵蓋</div>
+            <ul style="list-style:none;font-size:14px;line-height:2;color:var(--ink2)">
+              <li>▸ 商業模型（公司怎麼賺錢）</li>
+              <li>▸ 財報邏輯（成本、毛利、現金流）</li>
+              <li>▸ 客戶需求 / 行為</li>
+              <li>▸ 法規與合規框架</li>
+              <li>▸ 競爭態勢 / 產品週期</li>
+              <li>▸ 供應鏈與關鍵玩家</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--gold);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">💡 具體差別</div>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.85">
+              同樣是會計，在<strong>半導體</strong>、<strong>餐飲</strong>、<strong>SaaS</strong>做的事 90% 是一樣的，但<strong
+                style="color:var(--gold)">判斷與建議</strong>完全不同，因為產業生態不同。</p>
+            <p
+              style="font-size:16px;color:var(--muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
+              沒有產業知識，你只是<strong>在做任務</strong>；有產業知識，你才<strong style="color:var(--gold)">在解決問題</strong>。</p>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:20px;font-size:15px">產業知識有「基礎」和「深度」之分，基礎是 Google
+          得到的，深度是年資+思考累積出的。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 26 · 硬實力 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🔧 硬實力，可被量化、可被認證的能力</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px" class="a2">
+          <div class="cost-card" style="border-left-color:var(--blue);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📖 範圍涵蓋</div>
+            <ul style="list-style:none;font-size:14px;line-height:2;color:var(--ink2)">
+              <li>▸ 程式語言（Python / JS / Java）</li>
+              <li>▸ 會計準則、稅法、審計</li>
+              <li>▸ 外語（英文 / 日文）</li>
+              <li>▸ 設計軟體（Figma / Adobe）</li>
+              <li>▸ 數據工具（SQL / Excel / BI）</li>
+              <li>▸ 證照（CPA / AWS / PMP）</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📌 特徵</div>
+            <ul style="list-style:none;font-size:14px;line-height:2;color:var(--ink2)">
+              <li>▸ 有明確的「會」和「不會」</li>
+              <li>▸ 能被測驗、能被 demo</li>
+              <li>▸ 可以透過練習變強</li>
+              <li>▸ 通常是履歷第一屏的內容</li>
+            </ul>
+            <p
+              style="font-size:16px;color:var(--muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
+              硬實力 = <strong style="color:var(--teal)">進職場的門票</strong>，但只是最低標。</p>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:20px;font-size:15px">硬實力也有深淺之分，會寫 code 跟會寫「能跑在 10 萬人同時用的系統的
+          code」是兩回事。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 27 · 軟實力 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🤝 軟實力，處理人、處理模糊情境的能力</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px" class="a2">
+          <div class="cost-card" style="border-left-color:var(--teal);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📖 範圍涵蓋</div>
+            <ul style="list-style:none;font-size:14px;line-height:2;color:var(--ink2)">
+              <li>▸ 溝通 / 說服 / 簡報</li>
+              <li>▸ 談判 / 衝突解決</li>
+              <li>▸ 團隊合作 / 跨部門協作</li>
+              <li>▸ 時間管理 / 自我驅動</li>
+              <li>▸ 情緒管理 / 壓力調節</li>
+              <li>▸ 判斷力 / 決策力</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--accent);padding:22px 26px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📌 特徵</div>
+            <ul style="list-style:none;font-size:14px;line-height:2;color:var(--ink2)">
+              <li>▸ 難量化、難測驗</li>
+              <li>▸ 需要真實情境累積</li>
+              <li>▸ 很難速成、要時間熬</li>
+              <li>▸ 是升 Senior 的真正門檻</li>
+            </ul>
+            <p
+              style="font-size:16px;color:var(--muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
+              軟實力 = <strong style="color:var(--accent)">決定你能升多高的天花板</strong>。</p>
+          </div>
+        </div>
+
+        <div class="quote-block a3" style="margin-top:20px;font-size:15px">為什麼公司願意付 mid-career 2–3 倍薪水？答案 90% 在這裡。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 28 · AI 最取代什麼 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">最容易被 AI 取代的：<strong style="color:var(--accent)">基礎端的產業知識 + 硬實力</strong></h1>
+
+        <div class="cmp a2" style="margin-top:22px;grid-template-columns:1fr 1fr">
+          <div class="cmp-col" style="border-top:4px solid var(--accent);padding:16px 18px">
+            <div class="cmp-title" style="font-size:14.5px;margin-bottom:10px">🔧 基礎硬實力（最快被吃）</div>
+            <ul style="font-size:13.5px;line-height:1.85">
+              <li>寫基礎程式（CRUD、切版）</li>
+              <li>算基本財報、對帳</li>
+              <li>翻譯、排版、模板文案</li>
+              <li>Excel 例行公式</li>
+            </ul>
+          </div>
+          <div class="cmp-col" style="border-top:4px solid var(--accent);padding:16px 18px">
+            <div class="cmp-title" style="font-size:14.5px;margin-bottom:10px">🏭 基礎產業知識（次快）</div>
+            <ul style="font-size:13.5px;line-height:1.85">
+              <li>標準化 SOP、作業流程</li>
+              <li>產業常識、名詞定義</li>
+              <li>法規條文查詢</li>
+              <li>公開資料彙整成報告</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:16px;padding:16px 22px">
+          <p style="font-size:17px">這些正是過去 Junior 的<strong style="color:var(--accent2)">主要工作內容</strong>，所以 Junior
+            被衝擊最重。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 29 · AI 取代不了什麼 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">AI 碰不到的，<strong style="color:var(--teal)">軟實力 + 深度</strong>的產業知識與硬實力</h1>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px" class="a2">
+          <div class="cost-box" style="border-top-color:var(--teal);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🤝</div>
+            <div class="cost-box-title">軟實力</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.75;margin-top:6px">判斷、說服、同理、衝突調解，<strong>AI
+                永遠不會有「利害關係」</strong>，但這正是人的戰場</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--blue);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🏭</div>
+            <div class="cost-box-title">深度產業知識</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.75;margin-top:6px">
+              跨層邏輯、生態洞察、趨勢敏感度，<strong>要在現場跌倒過</strong>才能懂</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🔧</div>
+            <div class="cost-box-title">深度硬實力</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.75;margin-top:6px">系統設計、非標準問題解決、複雜系統除錯，<strong>AI
+                做得出來但做不對</strong></p>
+          </div>
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:22px;padding:20px 26px">
+          <p style="font-size:18px">這些正是<strong style="color:var(--accent2)">Senior 核心價值的所在</strong>，也就是更精準快速的判斷能力。</p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============ Slide 31 · 反過來思考 · 翻轉邏輯 ============ -->
+    <section class="slide">
+      <div style="max-width:1100px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">但這件事可以<strong style="color:var(--accent)">反過來看</strong>，</h1>
+
+        <div
+          style="background:var(--ink);color:var(--bg);border-radius:14px;padding:46px 48px 50px;margin-top:28px;position:relative;overflow:hidden"
+          class="a2">
+          <!-- 角落註解 -->
+          <div
+            style="position:absolute;top:18px;left:26px;font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:rgba(250,246,240,.4)">
+            REFRAME · 翻轉視角</div>
+          <div
+            style="position:absolute;top:18px;right:26px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:rgba(250,246,240,.4)">
+            #01</div>
+
+          <!-- 等式區 -->
+          <div style="text-align:center;max-width:820px;margin:18px auto 0">
+            <!-- 上：前提（小、淡） -->
+            <p
+              style="font-family:'Noto Serif TC',serif;font-size:clamp(17px,1.9vw,22px);font-weight:400;color:rgba(250,246,240,.62);line-height:1.5;letter-spacing:.5px">
+              容易被 AI <span style="position:relative;display:inline-block;color:rgba(250,246,240,.85)">取代<span
+                  style="position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:rgba(250,246,240,.55)"></span></span>的事
+            </p>
+
+            <!-- 中：=（雙線優雅版） -->
+            <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 24px">
+              <span style="height:1px;flex:0 0 80px;background:rgba(250,246,240,.22)"></span>
+              <span
+                style="font-family:var(--font-display);font-size:44px;font-weight:900;color:var(--accent2);line-height:1;letter-spacing:-.04em">=</span>
+              <span style="height:1px;flex:0 0 80px;background:rgba(250,246,240,.22)"></span>
+            </div>
+
+            <!-- 下：洞察（大、亮） -->
+            <p
+              style="font-family:'Noto Serif TC',serif;font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.32;color:var(--bg);letter-spacing:.5px">
+              你可以透過 AI<br>
+              <span style="position:relative;display:inline-block;color:var(--accent2)">
+                更快掌握<span
+                  style="position:absolute;left:-4px;right:-4px;bottom:-6px;height:4px;background:var(--accent2);border-radius:2px;opacity:.55"></span>
+              </span>的事
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px" class="a3">
+          <div class="cost-card" style="padding:20px 24px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px">🕰 以前</div>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.8">老師教基礎程式 / 會計 / 外語，<strong>1
+                年課才入門</strong>，還需要大量練習</p>
+          </div>
+          <div class="cost-card" style="padding:20px 24px;border-left-color:var(--teal)">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px">🚀 現在</div>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.8">AI 陪你 24/7 隨問隨答 + 實作指導，<strong
+                style="color:var(--teal)">1 個月就能入門</strong>，還能根據你的程度調整</p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">這就是你的「數位優勢」變現的地方，<strong>AI
+            不是你的對手，是你的加速器</strong>。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 32 · 做不了一件事的三種原因 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">具體來說，你「做不了一件事」只有三個原因</h1>
+        <p class="lead a2" style="margin-top:10px">搞清楚是哪一個，解法完全不同</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:28px 24px;text-align:left">
+            <div style="font-size:44px;margin-bottom:8px">❓</div>
+            <div class="cost-box-title" style="font-size:20px">不知道</div>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:4px;font-family:var(--font-mono)">KNOWLEDGE GAP</p>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              你沒聽過、沒看過、不知道這件事存在，<strong>資訊/知識不足</strong></p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:28px 24px;text-align:left">
+            <div style="font-size:44px;margin-bottom:8px">❌</div>
+            <div class="cost-box-title" style="font-size:20px">不能做</div>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:4px;font-family:var(--font-mono)">SKILL GAP</p>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              你知道、想做，但手就是跟不上，<strong>技能/能力不足</strong></p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:28px 24px;text-align:left">
+            <div style="font-size:44px;margin-bottom:8px">🚫</div>
+            <div class="cost-box-title" style="font-size:20px">不想做</div>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:4px;font-family:var(--font-mono)">MOTIVATION GAP
+            </p>
+            <p style="font-size:14px;color:var(--ink2);line-height:1.75;margin-top:10px">
+              你知道、你能做，但就是不想，<strong>意願/動機不足</strong></p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:22px;font-size:15.5px">三個 Gap 混在一起時，人會說「我做不到」，但事實上 80%
+          的時候，<strong>前兩個是主因</strong>。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 33 · AI 補齊前兩個 Gap ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">AI 幫你<strong style="color:var(--accent)">快速補齊前兩個 Gap</strong></h1>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px" class="a2">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:26px 22px;text-align:left">
+            <div style="font-size:38px;margin-bottom:8px">❓</div>
+            <div class="cost-box-title" style="font-size:17px">不知道</div>
+            <p style="font-size:16px;color:var(--teal);font-weight:700;margin:6px 0">✅ AI 能救</p>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:6px">問 Claude / ChatGPT /
+              Perplexity，<strong>AI 是你的 24/7 資深顧問</strong>，隨時回答你的 why / what / how</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:26px 22px;text-align:left">
+            <div style="font-size:38px;margin-bottom:8px">❌</div>
+            <div class="cost-box-title" style="font-size:17px">不能做</div>
+            <p style="font-size:16px;color:var(--teal);font-weight:700;margin:6px 0">✅ AI 能救</p>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:6px">用 Cursor 寫 code、用 Claude 拆財報、用
+              Canva 設計，<strong>AI 陪你練到會</strong>，不怕你問笨問題</p>
+          </div>
+          <div class="cost-box"
+            style="border-top-color:var(--accent);padding:26px 22px;text-align:left;background:var(--bg2)">
+            <div style="font-size:38px;margin-bottom:8px">🚫</div>
+            <div class="cost-box-title" style="font-size:17px">不想做</div>
+            <p style="font-size:16px;color:var(--accent);font-weight:700;margin:6px 0">❌ AI 難以協助</p>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.75;margin-top:6px">這是<strong
+                style="color:var(--accent)"></strong>，你「想不想」做一件事，AI 不會替你決定、也不會替你堅持</p>
+          </div>
+        </div>
+
+        <div class="wide-quote a3" style="margin-top:26px;padding:22px 28px">
+          <p style="font-size:19px">AI 時代的新鮮人，<strong style="color:var(--accent2)">「想要」比「能夠」更值錢</strong>，因為能夠可以靠 AI
+            補，但想要只能靠你。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 34 · Phase E 章節過場 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1100px;margin:0 auto;text-align:center">
+        <h1 class="mega a1" style="margin-top:20px">三步驟初步<br>收斂你的個人價值</h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px" class="a3">
+          <div style="background:rgba(250,246,240,.08);border-radius:10px;padding:22px;text-align:left">
+            <div
+              style="font-family:var(--font-mono);font-size:11px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px">
+              STEP 1</div>
+            <div style="font-size:17px;font-weight:700;color:var(--bg)">用 AI 理解職位</div>
+            <div style="font-size:12.5px;color:rgba(250,246,240,.7);margin-top:4px">搞懂這份工作做什麼</div>
+          </div>
+          <div style="background:rgba(250,246,240,.08);border-radius:10px;padding:22px;text-align:left">
+            <div
+              style="font-family:var(--font-mono);font-size:11px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px">
+              STEP 2</div>
+            <div style="font-size:17px;font-weight:700;color:var(--bg)">用 AI 做作品集</div>
+            <div style="font-size:12.5px;color:rgba(250,246,240,.7);margin-top:4px">證明你懂這個領域</div>
+          </div>
+          <div style="background:rgba(250,246,240,.08);border-radius:10px;padding:22px;text-align:left">
+            <div
+              style="font-family:var(--font-mono);font-size:11px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px">
+              STEP 3</div>
+            <div style="font-size:17px;font-weight:700;color:var(--bg)">帶三個觀念去求職</div>
+            <div style="font-size:12.5px;color:rgba(250,246,240,.7);margin-top:4px">投履歷前先搞懂</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 35 · STEP 1 用 AI 理解職位 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">先用 AI 搞懂<strong style="color:var(--accent)">這份工作在做什麼</strong></h1>
+        <p class="lead a2" style="margin-top:10px">不要急著投履歷，先花 30 分鐘問 AI 兩個問題</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--accent);padding:22px 26px">
+            <div
+              style="font-family:var(--font-display);font-weight:900;font-size:28px;color:var(--accent);line-height:1">
+              Q1</div>
+            <div style="font-weight:700;font-size:17px;color:var(--ink);margin-top:6px">這份工作在做什麼？</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.8;margin-top:8px">日常任務、流程、會用到的工具、跟哪些人互動、一天 /
+              一週的節奏</p>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal);padding:22px 26px">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:28px;color:var(--teal);line-height:1">
+              Q2</div>
+            <div style="font-weight:700;font-size:17px;color:var(--ink);margin-top:6px">它能為公司交付什麼價值？</div>
+            <p style="font-size:13.5px;color:var(--ink2);line-height:1.8;margin-top:8px">
+              公司為什麼要這個職位？少了這個職位會怎樣？它對應「提高價值」還是「減低成本」？</p>
+          </div>
+        </div>
+
+        <div style="background:var(--ink);color:var(--bg);border-radius:8px;padding:18px 24px;margin-top:20px"
+          class="a4">
+          <div
+            style="font-family:var(--font-mono);font-size:11px;color:var(--accent2);letter-spacing:2px;margin-bottom:6px">
+            PROMPT 範例</div>
+          <p style="font-size:13.5px;color:rgba(250,246,240,.9);line-height:1.7;font-family:var(--font-mono)">
+            「請用台灣業界的實況告訴我：「產業類別」的[職位名稱] 一天的工作內容、會用到的工具、需要跟哪些角色溝通，以及這個職位為公司創造的價值是什麼？」</p>
+        </div>
+        <p class="body a5" style="margin-top:10px;font-size:16px;color:var(--muted)">▸
+          推薦工具：Claude、Perplexity（附來源）、ChatGPT</p>
+      </div>
+    </section>
+
+    <!-- ============ Slide 36 · Step 1 範例 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">資訊生 / 會計生怎麼問？</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" class="a2">
+
+          <div class="cost-card" style="border-left-color:var(--blue);padding:20px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px">💻 資訊生範例</div>
+            <div style="font-size:16px;color:var(--muted);margin-bottom:10px;font-family:var(--font-mono)">
+              目標：前端工程師（Frontend Engineer）</div>
+            <div
+              style="background:var(--bg2);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px;font-family:var(--font-mono)">
+              「台灣 B2B SaaS 公司的資淺前端工程師，一天的工作內容是什麼？需要會哪些技術？跟哪些人協作？」</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.75"><strong
+                style="color:var(--blue)">預期輸出：</strong>React + TypeScript、Figma 對稿、API 對接、站會、跟設計師/PM/後端溝通、交付可用介面</p>
+          </div>
+
+          <div class="cost-card" style="border-left-color:var(--gold);padding:20px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px">📊 會計生範例</div>
+            <div style="font-size:16px;color:var(--muted);margin-bottom:10px;font-family:var(--font-mono)">
+              目標：企業財務規劃（FP&A）</div>
+            <div
+              style="background:var(--bg2);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.7;margin-bottom:10px;font-family:var(--font-mono)">
+              「台灣科技業的 FP&A 分析師，一天在做什麼？跟財務長、業務、產品部門如何協作？交付什麼產出？」</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.75"><strong
+                style="color:var(--gold)">預期輸出：</strong>月度財務模型、預算追蹤、各部門 Review、年度預算、用 Excel / BI 工具、跟 CFO + 各事業處協作</p>
+          </div>
+
+        </div>
+
+        <div class="quote-block a3" style="margin-top:18px;font-size:15px">
+          問完後，你對這份工作的了解能變成富有架構性的「我知道」。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 37 · STEP 2 做作品集 ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">再用 AI 做<strong style="color:var(--accent)">能公開 demo 的作品集</strong></h1>
+        <p class="lead a2" style="margin-top:10px">作品集不是簡歷，是「可點開看、可分享、可被 Google」的證據</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🎯</div>
+            <div class="cost-box-title" style="font-size:16px">對應到 JD</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">每個作品都對應 Step 1 拆出來的其中一項能力或價值</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🔗</div>
+            <div class="cost-box-title" style="font-size:16px">可公開分享</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">面試時一個連結丟過去就能看到，不用對方下載 PDF</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:22px 20px;text-align:left">
+            <div class="cost-box-emoji">🤖</div>
+            <div class="cost-box-title" style="font-size:16px">AI 加速製作</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">以前要花三個月做的東西，用 AI 可能 2 週就有第一版</p>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:20px;font-size:15px">作品集的核心不是量，是「這個作品證明我能做這份工作的哪部分」。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 38 · Step 2 範例 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">作品集具體長什麼樣？</h1>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" class="a2">
+
+          <div class="cost-card" style="border-left-color:var(--blue);padding:20px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">💻 資訊生作品集</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--blue)">1. GitHub · Side Project</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">用 Cursor
+                  做一個小工具（例：課表提醒、打工排班），README 寫清楚技術選型</p>
+              </div>
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--blue)">2. 個人網站</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">Vercel 免費部署，放自介 +
+                  作品連結，履歷第一行放這個</p>
+              </div>
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--blue)">3. 學習筆記 / 技術文</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">Medium 或 Notion 寫「我學 React
+                  踩到的三個坑」，展示思考</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cost-card" style="border-left-color:var(--gold);padding:20px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px">📊 會計生作品集</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--gold)">1. LinkedIn · 財報拆解文</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">每月挑 1 家公司的年報、用 Claude 輔助拆出
+                  3 個財務亮點 + 3 個風險</p>
+              </div>
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--gold)">2. Notion · 財務模板</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">做一套「新創 3 年財務預測模板」，展示財務建模能力
+                </p>
+              </div>
+              <div style="background:var(--bg2);border-radius:6px;padding:10px 14px">
+                <div style="font-weight:700;font-size:13.5px;color:var(--gold)">3. 自動化工具</div>
+                <p style="font-size:12.5px;color:var(--ink2);line-height:1.65;margin-top:2px">用 AI 幫你寫 Excel VBA /
+                  Google Script 自動化，「懂工具的會計」</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="quote-block a3" style="margin-top:18px;font-size:15px">面試官 Google 你的名字時，這三樣就出現在前幾筆，<strong>你就不再是履歷上的
+            0</strong>。</div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 39 · 免費 AI 工具箱（預告） ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">學生都免費、Step 1+2 都能用</h1>
+        <p class="lead a2" style="margin-top:10px">五大類、各 2–3 個工具，完整版會後發給你</p>
+
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">🔍</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">研究</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">Perplexity<br>NotebookLM</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">📚</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">學習</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">Claude.ai<br>ChatGPT</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">✍️</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">寫作</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">Claude<br>Gemini</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--blue);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">🎨</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">設計</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">Canva AI<br>Figma AI</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent2);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">💻</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">程式</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">Cursor<br>Copilot</p>
+          </div>
+        </div>
+
+        <div
+          style="background:var(--ink);color:var(--bg);border-radius:10px;padding:22px 28px;margin-top:28px;text-align:center"
+          class="a4">
+          <p style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;color:var(--bg);line-height:1.5">
+            會後會給你<strong style="color:var(--accent2)">完整工具清單 + 使用指南</strong></p>
+          <p style="margin-top:10px;font-size:13.5px;color:rgba(250,246,240,.75)">掃 QR 或加 LINE 領取（最後一頁會有連結）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Slide 40 · STEP 3 章節過場 · 求職三觀念 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center">
+        <h1 class="mega a1" style="margin-top:20px">有了作品集<br>投履歷前，<strong style="color:var(--accent2)">三件事先知道</strong>
+        </h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+        <p class="a3" style="margin-top:28px;font-size:19px;color:rgba(250,246,240,.75);line-height:1.7">
+          投得愈多不會愈成功，<br>投得<strong style="color:var(--accent2)">對</strong>才會</p>
+      </div>
+    </section>
+
+    <!-- ============ 求職段 · 1 · 找主管（改寫） ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">👔 找主管，不只是找公司</h1>
+        <p class="lead a2" style="margin-top:10px">第一個主管，決定你未來 3–5 年的成長速度與自信心</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px" class="a3">
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:20px 22px;border-top:4px solid var(--accent)">
+            <div
+              style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+              ❌ 壞主管的警訊</div>
+            <div style="margin-bottom:10px">
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:4px">行為面</div>
+              <ul style="list-style:none;font-size:13.5px;line-height:1.8;color:var(--ink2);padding-left:12px">
+                <li>▸ 搶功勞、推責任</li>
+                <li>▸ 擋你升遷、怕你超過他</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:4px">學習面</div>
+              <ul style="list-style:none;font-size:13.5px;line-height:1.8;color:var(--ink2);padding-left:12px">
+                <li>▸ 「自己去 Google」，不願教</li>
+                <li>▸ 把知識藏著、不讓你看他怎麼做</li>
+                <li>▸ 只讓你做重複任務，不給挑戰</li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:20px 22px;border-top:4px solid var(--teal)">
+            <div
+              style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">
+              ✅ 好主管的特質</div>
+            <div style="margin-bottom:10px">
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:4px">行為面</div>
+              <ul style="list-style:none;font-size:13.5px;line-height:1.8;color:var(--ink2);padding-left:12px">
+                <li>▸ 出錯時擋在前面</li>
+                <li>▸ 願意讓你升到跟他同階</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:4px">學習面</div>
+              <ul style="list-style:none;font-size:13.5px;line-height:1.8;color:var(--ink2);padding-left:12px">
+                <li>▸ 願意花時間教你、分享資源</li>
+                <li>▸ 給你超出能力的挑戰 + 事後復盤</li>
+                <li>▸ 主動介紹你認識更資深的人</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 求職段 · 2 · 警示：情緒暴力 PUA ============ -->
+    <section class="slide">
+      <div style="max-width:1150px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">⚠️ 遇到情緒暴力的主管，比沒工作更可怕</h1>
+        <p class="lead a2" style="margin-top:10px">許多新鮮人分不清什麼合理，結果除了被 PUA，還會 PUA 自己</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--accent);padding:18px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">🚨 情緒暴力的樣態</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 當眾貶低你的能力</li>
+              <li>▸ 設定做不到的目標，然後罵你</li>
+              <li>▸ 情緒勒索（「我這麼照顧你」）</li>
+              <li>▸ 突然冷處理、讓你猜</li>
+              <li>▸ 否定你的感受（「你太玻璃心」）</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--gold);padding:18px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">🧠 新鮮人常見的內化反應</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 「都是我不夠好才被罵」</li>
+              <li>▸ 「這就是職場現實」</li>
+              <li>▸ 不敢跟朋友家人講、覺得丟臉</li>
+              <li>▸ 自我懷疑變常態</li>
+              <li>▸ 失去對自己工作的判斷力</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wide-quote a4" style="margin-top:20px;padding:20px 26px">
+          <p style="font-size:18px">被 PUA 的真正代價，<strong style="color:var(--accent2)">不是當下被罵</strong>，是你開始 PUA
+            自己——這會影響你未來 5–10 年的自信心與判斷力。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 求職段 · 3 · 面試中可以問 / 判斷的事 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🔍 面試時，這樣判斷主管與環境</h1>
+        <p class="lead a2" style="margin-top:10px">主管是什麼樣的人，面試就會露出端倪</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--blue);padding:18px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">💬 你可以問的問題</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 此職缺開缺的原因？是因為擴編嗎？</li>
+              <li>▸ 對此職位的具體期待是什麼？</li>
+              <li>▸ 主要負責的業務項目、績效是什麼？</li>
+              <li>▸ 團隊之間目前是如何協作的？</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal);padding:18px 22px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">👀 辦公室氛圍觀察</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 員工臉上有沒有笑容</li>
+              <li>▸ 主管怎麼跟助理 / 接待講話</li>
+              <li>▸ 茶水間 / 休息區有沒有聊天聲</li>
+              <li>▸ 辦公室空氣是放鬆還是緊繃</li>
+              <li>▸ 面試被晾著等多久</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="a4"
+          style="margin-top:18px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px;font-size:14px;color:var(--ink2)">
+          <strong style="color:var(--ink)">🚩 紅燈警訊：</strong>全場沒人微笑 · 主管對接待冷淡或刻薄 · 安靜到聽得到打字聲 · 員工不敢眼神接觸
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 求職段 · 4 · 覺得不合適？越早離職影響越低 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🚪 覺得不合適？<strong style="color:var(--accent)">越早離職影響越低</strong></h1>
+        <p class="lead a2" style="margin-top:10px">長期機會成本遠大於你想像：每多一年在錯的地方，就少一年在對的地方累積</p>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--teal);padding:18px 16px;text-align:left">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--teal);font-weight:700">1 個月內</div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink);margin-top:4px">幾乎無影響</div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:4px">履歷可不寫、被問也能輕鬆解釋</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:18px 16px;text-align:left">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700">3 個月內</div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink);margin-top:4px">輕微影響</div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:4px">履歷加一行，影響小</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent2);padding:18px 16px;text-align:left">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent2);font-weight:700">6 個月–1 年</div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink);margin-top:4px">會被問</div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:4px">但可解釋，不致命</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent);padding:18px 16px;text-align:left">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700">超過 1 年</div>
+            <div style="font-weight:700;font-size:14px;color:var(--ink);margin-top:4px">難退、難進</div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:4px">進退維谷，機會成本大</p>
+          </div>
+        </div>
+
+        <p class="body a4" style="margin:20px 0 6px;font-weight:700;color:var(--ink);font-size:14.5px">🚦 該走的訊號</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" class="a4">
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 上班前嚴重焦慮 / 失眠</div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 半年後完全沒學到新東西</div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 主管明顯不打算培養你</div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 開始做不道德 / 違規的事</div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 看不到下一步路徑</div>
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px;color:var(--ink2);line-height:1.65">
+            ▸ 身體健康出現訊號</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 工作段 · 章節過場 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center">
+        <h1 class="mega a1" style="margin-top:20px">進公司第一件事，<br>不是拼表現，是<strong
+            style="color:var(--accent2)">搞懂環境</strong></h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+        <p class="a3" style="margin-top:28px;font-size:19px;color:rgba(250,246,240,.75);line-height:1.7">組織、利害關係人、KPI
+          三件事，<br>先懂再跑</p>
+      </div>
+    </section>
+
+    <!-- ============ 工作段 · 1 · 搞懂組織結構 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">📊 第一天進公司：搞懂<strong style="color:var(--accent)">組織結構</strong></h1>
+        <p class="lead a2" style="margin-top:10px">你在哪個「位置」，決定你能做什麼、能學什麼、能升到哪</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--blue);padding:20px 24px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">🏛 正式組織</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 組織架構圖（誰 report 給誰）</li>
+              <li>▸ 你的部門職能是什麼</li>
+              <li>▸ 部門與部門的分工</li>
+              <li>▸ 層級關係（你、主管、主管的主管）</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--accent);padding:20px 24px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">🔗 非正式組織（更重要）</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 誰是關鍵決策者（可能不是頭銜最高的）</li>
+              <li>▸ 誰跟誰講話比較多</li>
+              <li>▸ 資源 / 資訊怎麼流動</li>
+              <li>▸ 誰可以 bypass 流程</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="a4"
+          style="margin-top:18px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px;font-size:14px;color:var(--ink2)">
+          <strong style="color:var(--ink)">▸ 前 30 天具體做法：</strong>跟 HR 要組織圖 · 觀察會議誰講話多 · 午餐邀不同部門同事聊 · 畫自己的利害關係人網
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 工作段 · 2 · 利害關係人關係 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🤝 經營<strong style="color:var(--accent)">三層利害關係人</strong></h1>
+        <p class="lead a2" style="margin-top:10px">他們決定你工作順不順、專案能不能推、升遷機會有沒有</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:22px 20px;text-align:left">
+            <div style="font-size:34px;margin-bottom:6px">⬆️</div>
+            <div class="cost-box-title" style="font-size:16px">向上：主管 + 主管的主管</div>
+            <ul
+              style="list-style:none;font-size:16px;color:var(--ink2);line-height:1.8;margin-top:8px;padding-left:10px">
+              <li>▸ 報告要有價值</li>
+              <li>▸ 預期管理（不讓主管驚訝）</li>
+              <li>▸ 主動同步進度</li>
+              <li>▸ 讓主管的主管看見你</li>
+            </ul>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:22px 20px;text-align:left">
+            <div style="font-size:34px;margin-bottom:6px">⬅️➡️</div>
+            <div class="cost-box-title" style="font-size:16px">水平：同事 + 跨部門</div>
+            <ul
+              style="list-style:none;font-size:16px;color:var(--ink2);line-height:1.8;margin-top:8px;padding-left:10px">
+              <li>▸ 互助，不搶功</li>
+              <li>▸ 留人情（給別人台階）</li>
+              <li>▸ 跨部門主動找機會合作</li>
+              <li>▸ 關鍵：不要樹敵</li>
+            </ul>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:22px 20px;text-align:left">
+            <div style="font-size:34px;margin-bottom:6px">⬇️</div>
+            <div class="cost-box-title" style="font-size:16px">向下：如果你有下屬</div>
+            <ul
+              style="list-style:none;font-size:16px;color:var(--ink2);line-height:1.8;margin-top:8px;padding-left:10px">
+              <li>▸ 賦能，不微管</li>
+              <li>▸ 信任，給空間犯錯</li>
+              <li>▸ 幫他們介紹更多人</li>
+              <li>▸ 讓他們升得比你快</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quote-block a4" style="margin-top:18px;font-size:15px">工作能力只佔 30%，<strong>利害關係人經營</strong>佔
+          70%——這是學校永遠不會教的事。</div>
+      </div>
+    </section>
+
+    <!-- ============ 工作段 · 3 · KPI 與優先順序 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🎯 搞懂你的<strong style="color:var(--accent)">KPI 與優先順序</strong></h1>
+        <p class="lead a2" style="margin-top:10px">很多組織是沒有清楚 KPI 概念的，你要主動釐清</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px" class="a3">
+          <div class="cost-card" style="border-left-color:var(--blue);padding:20px 24px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">🔑 你應該主動問主管</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 我這個職位成敗用什麼衡量？</li>
+              <li>▸ 如果只能選一個最重要的指標，是什麼？</li>
+              <li>▸ 您最看重我哪兩件事？</li>
+              <li>▸ 半年後的「表現好」長什麼樣？</li>
+            </ul>
+          </div>
+          <div class="cost-card" style="border-left-color:var(--teal);padding:20px 24px">
+            <div style="font-weight:700;font-size:15px;color:var(--ink);margin-bottom:8px">📐 判別優先順序的框架</div>
+            <ul style="list-style:none;font-size:13.5px;line-height:1.9;color:var(--ink2);padding-left:12px">
+              <li>▸ 重要 + 緊急 = 先做</li>
+              <li>▸ 重要 + 不緊急 = 排時間做</li>
+              <li>▸ 主管看重 &gt; 公司看重 &gt; 你看重</li>
+              <li>▸ 有影響力 &gt; 只有產出</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="a4"
+          style="margin-top:18px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 20px;font-size:14px;color:var(--ink2)">
+          <strong style="color:var(--ink)">▸ 如果主管答不出 KPI？</strong>主動提 3 個「我想著手的 KPI」，請主管排優先順序 · 每週一對話確認
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 長期段 · 章節過場 ============ -->
+    <section class="slide section-divider">
+      <div style="position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center">
+        <h1 class="mega a1" style="margin-top:20px">還有兩件事<br>學會一輩子受用</h1>
+        <div class="a2"
+          style="margin-top:40px;height:2px;width:120px;background:var(--accent);margin-left:auto;margin-right:auto">
+        </div>
+        <p class="a3" style="margin-top:28px;font-size:19px;color:rgba(250,246,240,.75);line-height:1.7">商業基礎 +
+          跨域能力<br>AI 時代的真正護城河</p>
+      </div>
+    </section>
+
+    <!-- ============ 長期段 · 1 · 商業基礎知識 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">📚 商業基礎知識，<strong style="color:var(--accent)">一輩子受用</strong></h1>
+        <p class="lead a2" style="margin-top:10px">不管你做什麼職位，懂商業都會讓你的決策升級一個檔次</p>
+
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--accent);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">💰</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">財務 / 會計</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">讀得懂損益表、懂毛利淨利</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">📢</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">行銷思維</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">顧客、價值、定位</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--teal);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">🎯</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">策略</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">競爭、差異化、賽道</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--blue);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">⚙️</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">營運</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">流程、效率、品質</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent2);padding:24px 20px;text-align:left">
+            <div style="font-size:38px;margin-bottom:10px">👥</div>
+            <div style="font-weight:700;font-size:18px;color:var(--ink)">組織行為</div>
+            <p style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.7">管理、團隊、文化</p>
+          </div>
+        </div>
+
+        <div class="a4"
+          style="margin-top:24px;background:var(--bg2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:14px 22px;font-size:15.5px;color:var(--ink2);line-height:1.7">
+          <strong style="color:var(--ink)">▸ 最低門檻：</strong>每月一本商業書 · 每週一集商業 Podcast · 試著用商業視角看自己的工作
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 長期段 · 2 · 跨域能力 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+        <h1 class="h1 a1">🌐 跨域能力，AI 時代的<strong style="color:var(--accent)">護城河</strong></h1>
+        <p class="lead a2" style="margin-top:10px">單一專業會被 AI 吃，跨 2–3 個領域的組合很難複製</p>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px" class="a3">
+          <div class="cost-box" style="border-top-color:var(--teal);padding:22px 20px;text-align:left">
+            <div style="font-size:32px;margin-bottom:6px">🎯</div>
+            <div class="cost-box-title" style="font-size:16px">近域跨</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">同產業內跨職能（會計 + PM、工程師 + 產品）</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--gold);padding:22px 20px;text-align:left">
+            <div style="font-size:32px;margin-bottom:6px">🔀</div>
+            <div class="cost-box-title" style="font-size:16px">中域跨</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">類似職能跨產業（科技業 PM → SaaS → 金融）</p>
+          </div>
+          <div class="cost-box" style="border-top-color:var(--accent);padding:22px 20px;text-align:left">
+            <div style="font-size:32px;margin-bottom:6px">🌌</div>
+            <div class="cost-box-title" style="font-size:16px">遠域跨</div>
+            <p style="font-size:16px;color:var(--ink2);line-height:1.7;margin-top:6px">完全不同領域結合（工程 + 心理學、會計 + 內容創作）</p>
+          </div>
+        </div>
+
+        <div class="wide-quote a4" style="margin-top:20px;padding:20px 26px">
+          <p style="font-size:18px">目標：5 年內變成「<strong style="color:var(--accent2)">這三樣都懂的人</strong>」——你的主業 × 一個延伸域 ×
+            AI，就是別人複製不了的組合。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 收尾 · 1 · 滿意度 + AI 工具領取 ============ -->
+    <section class="slide">
+      <div style="max-width:1200px;margin:0 auto;width:100%">
+
+
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:60px;margin-top:36px;align-items:center"
+          class="a3">
+
+          <!-- 左側：三步驟說明 -->
+          <div>
+            <div style="display:flex;gap:18px;align-items:flex-start;margin-bottom:22px">
+              <div
+                style="flex:0 0 48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;font-family:var(--font-display)">
+                1</div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:20px;color:var(--ink);margin-bottom:4px">掃 QR 填表單</div>
+                <div style="font-size:16px;color:var(--muted);line-height:1.7">5 題以內，大約 2 分鐘填完</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:18px;align-items:flex-start;margin-bottom:22px">
+              <div
+                style="flex:0 0 48px;height:48px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;font-family:var(--font-display)">
+                2</div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:20px;color:var(--ink);margin-bottom:4px">留下 Email</div>
+                <div style="font-size:16px;color:var(--muted);line-height:1.7">後續寄發 AI 工具指引到你的信箱</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:18px;align-items:flex-start">
+              <div
+                style="flex:0 0 48px;height:48px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;font-family:var(--font-display)">
+                3</div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:20px;color:var(--ink);margin-bottom:4px">收到完整指引</div>
+                <div style="font-size:16px;color:var(--muted);line-height:1.7">工具地圖 + Canvas 自我盤點 + 作品集 MVP 起步式</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：放大 QR Code -->
+          <div
+            style="background:var(--card-bg);border:1.5px solid var(--border);border-radius:16px;padding:32px;text-align:center;border-top:6px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,0.08)">
+            <div
+              style="font-family:var(--font-display);font-size:16px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:10px">
+              SCAN TO START</div>
+            <div style="font-weight:700;font-size:22px;color:var(--ink);margin-bottom:18px">滿意度調查</div>
+            <div
+              style="width:360px;height:360px;max-width:100%;background:#ffffff;border:1.5px solid var(--border);border-radius:10px;margin:0 auto;padding:14px;display:flex;align-items:center;justify-content:center">
+              <img src="survey_qrcode.png" alt="滿意度調查 QR Code"
+                style="width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+
+          </div>
+
+        </div>
+
+
+    </section>
+
+    <!-- ============ 收尾 · 2 · Q&A + THANKS ============ -->
+    <section class="slide" style="background:var(--ink);color:var(--bg)">
+      <div style="max-width:1180px;margin:0 auto;width:100%">
+        <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center">
+
+          <!-- 左：THANKS + Q&A 指示語 -->
+          <div>
+            <p class="a1"
+              style="font-family:var(--font-display);font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.95;color:var(--accent2);letter-spacing:-.02em">
+              THANKS</p>
+            <p class="a2"
+              style="font-family:'Noto Serif TC',serif;font-size:clamp(20px,2.4vw,30px);font-weight:900;line-height:1.3;color:var(--bg);margin-top:10px">
+              謝謝你們，也恭喜你們</p>
+            <div class="a3" style="margin-top:22px;height:2px;width:100px;background:var(--accent)"></div>
+
+            <div class="a4" style="margin-top:24px">
+              <div
+                style="font-family:var(--font-mono);font-size:12px;letter-spacing:3px;color:var(--accent2);margin-bottom:10px">
+                Q &amp; A · 開放提問</div>
+              <p style="font-size:18px;color:var(--bg);line-height:1.65;font-weight:700;margin-bottom:10px">
+                有問題就問 ─ 三種方式都可以
+              </p>
+              <ul
+                style="list-style:none;padding:0;margin:0;font-size:15px;color:rgba(250,246,240,.82);line-height:1.95">
+                <li>① <strong style="color:var(--bg)">舉手</strong> ── 直接問，全場一起聽</li>
+                <li>② <strong style="color:var(--bg)">掃 Slido</strong> → 匿名提問，可投票</li>
+                <li>③ <strong style="color:var(--bg)">寫信</strong> 給我，事後一對一回</li>
+              </ul>
+            </div>
+
+            <p class="a5"
+              style="margin-top:22px;font-family:var(--font-mono);font-size:12px;color:rgba(250,246,240,.55);letter-spacing:2px">
+              ARTH LAI · bo.heng.lai@gmail.com · arth.tw</p>
+          </div>
+
+          <!-- 右：放大 Slido QR -->
+          <div class="a3"
+            style="background:rgba(250,246,240,.06);border:1.5px solid rgba(250,246,240,.18);border-radius:14px;padding:24px;text-align:center;backdrop-filter:blur(6px)">
+            <div
+              style="font-family:var(--font-display);font-size:14px;letter-spacing:3px;color:var(--accent2);text-transform:uppercase;margin-bottom:8px">
+              Scan to Ask</div>
+            <div style="font-weight:700;font-size:18px;color:var(--bg);margin-bottom:14px">Slido · 匿名提問</div>
+            <div
+              style="width:240px;height:240px;background:#fff;border-radius:8px;margin:0 auto;padding:10px;display:flex;align-items:center;justify-content:center">
+              <img src="slido_qr.png" alt="Slido QR Code"
+                style="width:100%;height:100%;object-fit:contain;display:block">
+            </div>
+            <div
+              style="margin-top:12px;font-family:var(--font-mono);font-size:11px;color:rgba(250,246,240,.7);letter-spacing:1.5px;line-height:1.6">
+              ✔ 完全匿名　✔ 即時投票<br>✔ 不敢舉手也能問
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progEl = document.getElementById('prog');
+    const curEl = document.getElementById('c');
+    const totEl = document.getElementById('t');
+    const btnPrev = document.getElementById('bp');
+    const btnNext = document.getElementById('bn');
+    const chaptersEl = document.getElementById('chapters');
+    let idx = 0;
+    const N = slides.length;
+    totEl.textContent = N;
+
+    const CHAPTERS = [
+      [0, '封面', '#c0392b'],
+      [1, '講者介紹', '#7a6e65'],
+      [5, '議題 → AI', '#1e4d8c'],
+      [8, '哈佛數據', '#1a7a6e'],
+      [14, '企業成本', '#d4a017'],
+      [23, '你的優勢', '#e67e22'],
+      [25, '能力三分', '#1a7a6e'],
+      [29, 'AI 地圖', '#c0392b'],
+      [32, '破局思維', '#1e4d8c'],
+      [35, '具體怎麼做', '#e67e22'],
+      [41, '找主管 × PUA', '#c0392b'],
+      [46, '工作觀念', '#1a7a6e'],
+      [50, '長期能力', '#1e4d8c'],
+      [54, '回饋 + Q&A', '#d4a017']
+    ];
+
+    CHAPTERS.forEach(([start, label, color]) => {
+      const d = document.createElement('div');
+      d.className = 'cdot';
+      d.title = label;
+      d.dataset.label = label;
+      d.onclick = () => go(start);
+      chaptersEl.appendChild(d);
+    });
+
+    function go(n) {
+      slides[idx].classList.remove('active');
+      idx = Math.max(0, Math.min(N - 1, n));
+      slides[idx].classList.add('active');
+      progEl.style.width = ((idx + 1) / N * 100) + '%';
+      curEl.textContent = idx + 1;
+      btnPrev.style.opacity = idx === 0 ? '.3' : '1';
+      btnNext.style.opacity = idx === N - 1 ? '.3' : '1';
+      updateChapterDots();
+      updateSlidoVisibility();
+    }
+    function updateSlidoVisibility() {
+      const slido = document.getElementById('slido');
+      if (!slido) return;
+      // Hide on the dedicated survey-QR slide and the final THANKS / Q&A slide
+      const hideOn = new Set([N - 2, N - 1]);
+      slido.classList.toggle('hide', hideOn.has(idx));
+    }
+    function updateChapterDots() {
+      const dots = chaptersEl.querySelectorAll('.cdot');
+      let active = 0;
+      CHAPTERS.forEach(([s], i) => { if (idx >= s) active = i });
+      dots.forEach((d, i) => d.classList.toggle('active', i === active));
+    }
+
+    btnPrev.onclick = () => go(idx - 1);
+    btnNext.onclick = () => go(idx + 1);
+
+    document.addEventListener('keydown', e => {
+      if ([' ', 'ArrowRight', 'ArrowDown'].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+      if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+      if (e.key === 'f' || e.key === 'F') { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    });
+
+    function quizPick(el, correct) {
+      const all = el.parentElement.querySelectorAll('.quiz-option');
+      all.forEach(b => b.classList.remove('picked-correct', 'picked-wrong', 'show-correct'));
+      el.classList.add(correct ? 'picked-correct' : 'picked-wrong');
+      if (!correct) {
+        const correctBtn = Array.from(all).find(b => /quizPick\(this,true\)/.test(b.getAttribute('onclick') || ''));
+        if (correctBtn) correctBtn.classList.add('show-correct');
+      }
+    }
+
+    let touchX = 0;
+    document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) go(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    go(0);
+  </script>
+</body>
+
+</html>
